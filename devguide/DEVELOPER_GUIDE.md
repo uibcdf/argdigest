@@ -1,5 +1,8 @@
 # ArgDigest Developer Guide
 
+[Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
+GitHub issue mappings and recovery status.
+
 ## 1. Introduction
 
 ArgDigest is a toolkit for enforcing input argument consistency in scientific Python libraries.
