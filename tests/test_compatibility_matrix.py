@@ -246,6 +246,16 @@ def test_conda_recipe_matches_the_hard_runtime_dependency_set():
     assert re.search(r"test:\s+imports:\s+- argdigest", text)
 
 
+def test_pyunitwizard_hint_declares_the_supported_optional_conda_route():
+    from argdigest._depdigest import LIBRARIES
+
+    hint = LIBRARIES["pyunitwizard"]
+    assert hint["type"] == "soft"
+    assert hint["pypi"] is None
+    assert hint["conda"] == "pyunitwizard"
+    assert hint["channel"] == "uibcdf"
+
+
 def test_docs_compatibility_matrix_mentions_expected_versions():
     """The documented matrix states the floors the manifests declare.
 
