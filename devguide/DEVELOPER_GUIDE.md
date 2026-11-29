@@ -150,10 +150,10 @@ def register_feature(feature: Feature):
 
 ## 9. Current Focus
 
-- Consolidate `0.9.x` as final RC before `1.0.0`.
-- Keep docs/examples aligned with runtime behavior.
-- Validate remote release gates and downstream integration stability.
-- Keep shared collective E2E baseline green (`tests/e2e/test_collective_error_path.py`) during RC consolidation.
+Use the [current development checkpoint](notes_dev.md#current-checkpoint) for
+priorities, validation evidence, and the handoff for each open item. The
+[1.0.0 checklist](1.0.0_checklist.md) defines the stabilization and collective
+receiving gates.
 
 ## 🥇 MolSysSuite Integration (March 2026 Updates)
 

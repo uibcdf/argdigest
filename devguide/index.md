@@ -3,6 +3,11 @@
 This directory contains internal development guidance, release planning, and
 operational notes for ArgDigest.
 
+Start with the [current development checkpoint](notes_dev.md#current-checkpoint)
+for completed work, verification evidence, and the next steps. The
+[issue tracking guide](ISSUE_TRACKING.md) records the Forgejo migration and
+historical issue mappings.
+
 ## Contents
 
 - `DEVELOPER_GUIDE.md`: contributor technical orientation and core engineering rules.
@@ -24,8 +29,8 @@ operational notes for ArgDigest.
 - `conda_release_routes.md`: local two-route Conda publication contract and evidence.
 - `1.0.0_checklist.md`: final stability and interoperability gate for `1.0.0`.
 - `1.0.0_release_notes_and_migration_summary.md`: release narrative and migration summary draft for final promotion.
-- `1.0.0_go_no_go_pack.md`: final pre-tag evidence pack used for go/no-go decision.
-- `notes_dev.md`: active engineering notes, recent decisions, and pending work.
+- `1.0.0_go_no_go_pack.md`: historical pre-tag evidence from the 0.9.2 checkpoint.
+- `notes_dev.md`: current checkpoint and historical implementation notes.
 - `smonitor.md`: diagnostics integration rules and non-negotiable SMonitor practices.
 - `collective_evidence_pack.md`: cross-repo evidence handoff for collective 1.0 closure.
 - `reporting_protocol.md`: normative issue, queue, and archive lifecycle for reports.

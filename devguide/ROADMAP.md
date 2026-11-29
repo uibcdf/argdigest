@@ -5,7 +5,8 @@ Version labels intentionally do **not** use a `v` prefix.
 
 ## Release Strategy
 
-The path to `1.0.0` is split into five stabilization stages:
+The roadmap records the historical stabilization stages and the remaining
+1.0.0 release milestone.
 
 1. `0.6.x` - Integration Hardening
 2. `0.7.x` - API Freeze
@@ -130,10 +131,12 @@ These run throughout all stages:
 
 ## Immediate Next Actions
 
-1. Continue `0.9.x` consolidation tracking in `devguide/0.9.x_checklist.md` (daily usage notes + blocker review).
-2. Keep collective evidence synchronized with sibling repositories and `../molsyssuite/devguide/collective_v1_checklist.md`.
-3. Close any blocker regressions via `0.9.x` patch releases (only if needed).
-4. Finalize `1.0.0` release notes/migration notes and promote after collective sign-off.
+1. Follow the [current checkpoint](notes_dev.md#current-checkpoint) for
+   stabilization work after the verified 0.17.1 release.
+2. Update the [collective evidence](collective_evidence_pack.md) as downstream
+   owners receive the fixes and validate their applications.
+3. Review the [1.0.0 exit criteria](1.0.0_checklist.md) against the intended
+   release candidate before seeking explicit release-owner confirmation.
 
 ### Post-1.0 Integration: Heavy Data Orchestration
 - **Lazy Trajectory Handles**: Implement a mechanism to detect "Heavy" inputs (metadata-based) and inject lightweight handles instead of eager object loading.

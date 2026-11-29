@@ -5,9 +5,16 @@ That central policy owns the shared meanings; this document maps them to ArgDige
 
 ## Ownership and identity
 
-ArgDigest-specific bugs and proposals use `uibcdf/argdigest#<number>`. Suite-wide
-policies, tooling and cross-repository decisions use `uibcdf/molsyssuite`. Cross-repo
-references always use `uibcdf/<repo>#<number>`.
+Use the [ArgDigest Forgejo tracker](https://git.uibcdf.org/MolI/argdigest/issues)
+for internal bugs and proposals. Public and historical reports retain their
+GitHub references. Use a full URL for new cross-repository Forgejo references
+and the original identifier for historical records.
+[Issue tracking and migration mappings](ISSUE_TRACKING.md)
+
+The queue validator currently accepts `uibcdf/argdigest#<number>` in report
+metadata. Imported issues can be linked through the migration mappings.
+Forgejo-only reports still need validator support. The current development
+checkpoint carries the issue links and handoff evidence for that work.
 
 Every queued document must have an owning issue. Not every incoming issue needs a
 document: create one after triage when the theme needs durable analysis.
@@ -42,13 +49,13 @@ protects the reported failure mechanism. See `MOLSYSSUITE_GUIDE.md` and the cano
 **Archive, never delete.** Correct open reports in place. Append a dated correction to
 an archived report rather than rewriting the original historical claim.
 
-GitHub issue state and report state must agree after filing and closing. Network board
-operations remain manual; the repository guard is deliberately offline.
+The owning tracker and report state must agree after filing and closing.
+Tracker operations remain manual. The repository guard runs offline.
 
 ## Checks
 
 ```bash
 python devtools/devguide_index.py
 python devtools/devguide_index.py --check
-python -m pytest -q tests/test_reporting_protocol.py
+python -m pytest --receptor=llm tests/test_reporting_protocol.py
 ```

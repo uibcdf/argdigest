@@ -1,33 +1,120 @@
 # Development Notes
 
-## Current state snapshot
+## Current checkpoint
 
-- Latest public tag: `0.13.0`, supporting Python `>=3.11,<3.15` after
-  exact-file Conda promotion, public Python 3.14 installation, and verified
-  Zenodo source archival under `uibcdf/argdigest#13`.
-- The required source matrix is Linux, macOS, and Windows on Python 3.11--3.14;
-  `tests/test_compatibility_matrix.py` checks the declared range and cells.
-- **There is one mechanism for not re-digesting a value: `skip_digestion`.** The
-  `ValidatedPayload` passport is gone.
-- Historical stabilization checkpoint: `0.9.2`.
-- Core decorator: `arg_digest` supports argument-centric, pipeline-centric, and mixed modes.
-- Config model: explicit args, config module (`_argdigest.py`), env override (`ARGDIGEST_CONFIG`), and auto-discovery.
-- Diagnostics: catalog-backed errors/warnings integrated with smonitor.
-- Optional integrations: beartype, pydantic, pyunitwizard.
-- Examples: `examples/packlib` and `examples/reglib` used for smoke tests and docs.
-- Packaging uses setuptools package discovery (`include = ["argdigest*"]`) to keep
-  subpackages in release wheels.
-- CI/docs workflows include strict import smoke checks that fail hard on import errors.
-- CLI includes `argdigest health-check` for ecosystem diagnostics.
-- Current local test status baseline: full suite green.
+Reviewed on 2026-11-28. Forgejo owns internal development and issue tracking.
+The most recent verified public release in the repository is
+[0.17.1](completed_proposals/release_0_17_1.md), qualified for Python 3.11–3.14
+on Linux, macOS arm64, and Windows. The current work prepares consumer fixes
+for stabilization toward 1.0.0. Tagging 1.0.0 still requires collective
+receiving evidence and explicit release-owner confirmation.
+[Issue tracking](ISSUE_TRACKING.md) · [Stability checklist](1.0.0_checklist.md)
 
-## Test status
+### Work completed and evidence
 
-- Full suite currently passes.
-- Known warning pattern: tests using pipelines without digesters may emit
-  `DigestNotDigestedWarning` when strictness is `warn`.
+| Work | Checkpoint state |
+| --- | --- |
+| [#1 · PyUnitWizard installation hint](https://git.uibcdf.org/MolI/argdigest/issues/1) | Commit [`cd277cd`](https://git.uibcdf.org/MolI/argdigest/commit/cd277cd44ae9a6913dcb2e9c596702b70afed17d) declares the optional `uibcdf` Conda route. All 31 focused compatibility and PyUnitWizard boundary tests passed. DepDigest's current source renders `conda install -c uibcdf pyunitwizard` and omits pip. ArgDigest still admits DepDigest 0.11.0, whose hint renderer ignores the configured channel. The tracker issue is open. |
+| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. The [SMonitor patch](evidence/smonitor_user_console_once_2026-11-28.patch) implements the proposed catalog option. The patched provider shows one user notice and keeps the `WARNING` events for each caller. The provider patch awaits review, integration, and publication. With older SMonitor, the notice can still repeat. |
+| [#2 · MolSysSuite policy adoption](https://git.uibcdf.org/MolI/argdigest/issues/2) | `main` uses `policy-v1.5.4`. The historical candidate `b78a87feaba0f31af71a6030d82bc204e161d053` proposes `policy-v1.6.0`. Its recorded checks apply to that candidate. The reviewed pin remains in place pending owner review of the adoption. |
 
-## Recent implementation note
+### Reproducing the Beartype checkpoint
+
+SMonitor's existing coalescing and duplicate policies rendered two notices in
+a probe with two different callers. The candidate applies the one-time rule
+at delivery to the user console. Structured events, developer output, and
+diagnostic severity are covered by the provider and consumer tests.
+
+The saved patch was re-applied and tested on SMonitor source
+`4201be63513c13d9859b1a78c1a43fa8a5a8e655`, observed on its Forgejo `main`
+on 2026-11-28. Patch SHA-256 is
+`f5a7c1d3ebbfbd119ec97b7bbd0f06d42c5ac3f4a9d48252ef02a6339c820772`.
+Use an isolated SMonitor checkout at that revision and apply the saved patch
+there. Run the tests in the checkout of the project named below, under
+`MolI_dev@3.14` with Python 3.14.10. For the ArgDigest candidate run, put the
+patched SMonitor checkout on `PYTHONPATH` and make Beartype 0.23.1 available
+for the installed-dependency test. The absence, broken import, and transitive
+import cases use controlled fresh processes.
+
+- SMonitor candidate, 104 passed with
+  `python -m pytest --receptor=llm tests/test_core.py tests/test_policy.py tests/test_capture_policy.py tests/test_hardening.py tests/test_config_extended.py tests/test_integrations.py tests/test_console_handler_extended.py`.
+- ArgDigest with patched SMonitor, 59 passed with
+  `python -m pytest --receptor=llm tests/test_optional_typecheck_diagnostics.py tests/test_capture_policy.py tests/test_diagnostic_registration.py tests/test_smonitor_contracts.py tests/test_beartype.py`.
+- ArgDigest with the existing SMonitor checkout at `0319f65`, four passed and
+  one skipped in `tests/test_optional_typecheck_diagnostics.py`. The skipped
+  test requires the new console option.
+
+For the notebook smoke, start a fresh kernel with the patched SMonitor and
+without Beartype. Run `import molsysviewer as msv`, then evaluate
+`view = msv.demo["dialanine"]` and display `view`. In a second cell, load the
+demo again. Check for widget MIME output and exactly one Beartype notice with
+one installation hint across both cells. Close both views and the kernel.
+The smoke on 2026-11-28 passed this check with MolSysViewer
+`2a58c31d1eb6a190401d6b77f86d6e738992526e`. The kernel emitted
+`application/vnd.jupyter.widget-view+json` and `text/plain`.
+
+The checkpoint checks are focused source evidence. The complete validation
+for this checkpoint belongs to the weekly manual Linux/Python 3.14 cycle
+on Ixtlilton. An installed SMonitor package and downstream acceptance remain
+separate gates for the notebook change.
+[MolI Git operations](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md#interim-manual-linux-validation)
+
+The reporting index check, all six reporting tests, and Ruff passed. The
+Sphinx HTML build rendered the new Beartype section. Strict Sphinx builds
+for both the checkpoint and its baseline `cd277cd` reported the same three
+heading warnings in [the documentation index](../docs/index.md).
+
+### Next steps
+
+1. **Finish #23 before MolSysViewer 1.0.** Bring the saved patch and the
+   caller-level evidence to SMonitor for owner review. After the provider
+   delivers the option, repeat the fresh-kernel smoke with the installed
+   provider and record the result in ArgDigest #23 and
+   [MolSysViewer #33](https://git.uibcdf.org/MolI/molsysviewer/issues/33).
+2. **Close #1 with the verified scope.** Use the source commit and the
+   `test_pyunitwizard_hint_declares_the_supported_optional_conda_route`
+   [configuration guard](../tests/test_compatibility_matrix.py) in the
+   issue disposition. Record the DepDigest 0.11.0 rendering limitation for
+   the dependency-floor review.
+3. **Track and fix the confirmed defaults-cache defect.** In the public
+   `argdigest.config` API, calling `set_defaults(DigestConfig(...))` after a
+   decorator has resolved global defaults updates `get_defaults()` while a
+   newly decorated function can still receive the cached old configuration.
+   The keyword form of `set_defaults` invalidates the cache. File the defect in
+   Forgejo, then protect the public object form with a focused regression.
+   [Configuration source](../argdigest/core/config.py)
+4. **Resume #2 with the policy owner.** Recheck the immutable published policy
+   target and the candidate against current `main`. Review the caller, declared
+   dependency routes, and current guide audit together. Record the exact
+   accepted pin and the checks executed on the final commit in the issue.
+5. **Refresh the public README from release evidence.** Its current-release
+   section still names 0.13.0. Track the update in Forgejo, use the verified
+   [0.17.1 release record](completed_proposals/release_0_17_1.md), and check the
+   coverage-lane wording against the current workflow.
+
+The report validator still accepts only historical GitHub identifiers. Keep
+the internal tracker link with each handoff and update the reporting workflow
+to support new Forgejo identifiers before archiving Forgejo-only records.
+[Reporting protocol](reporting_protocol.md)
+
+The [type-stub generator proposal](pending_proposals/build_stubs_compiler.md)
+remains deferred to the post-1.0 plan.
+
+### Reproducing the defaults-cache defect
+
+Run these tests in the given order. On 2026-11-28 the first passed and the
+second raised `DigestNotDigestedError` after inheriting cached strictness.
+The second test passed in isolation during the initial investigation.
+
+```bash
+python -m pytest --receptor=llm \
+  tests/test_api_contract.py::test_decorator_explicit_strictness_overrides_defaults \
+  tests/test_argument_digestion_selection.py::test_unspecified_selection_preserves_historical_inference
+```
+
+## Historical implementation notes
+
+### Caller-aware digester helpers
 
 - Added `argdigest.core.caller.normalize_caller`, `argdigest.core.caller.caller_matches`, `argdigest.core.caller.caller_is_one_of`, and `argdigest.core.caller.caller_startswith` as lightweight helper APIs for downstream digester authors.
 - What changed in practice: downstream digesters can now express callable-specific optional semantics without open-coding fragile string logic such as repeated `caller.endswith(...)` or ad-hoc `caller.startswith(...)` branches.
@@ -35,7 +122,7 @@
 - Design decision: the correct place to solve this is the digestion layer, not the downstream API. ArgDigest therefore grows a slightly richer caller helper surface while keeping the public top-level API stable.
 - These helpers remain outside the top-level public surface so the stable `argdigest.__all__` contract does not change during the pre-1.0 hardening window.
 
-## Recent implementation note — axis 1, the function argument contract
+### Axis 1 and the function argument contract
 
 - Added `argdigest.core.function_contract` (`Domain`, `FunctionContract`, resolution and
   checking) and `argdigest.core.function_loader` (discovery), plus the
@@ -66,7 +153,7 @@
   per-argument digesters — 102 of MolSysMT's 392 branch on `caller`. Axis 1 gives those
   rules a home; the helpers remain the right tool for the value-digestion cases that
   legitimately depend on the caller.
-- Known gap: a *delegating* domain, whose admissible keywords depend on values resolved
+- Gap at that checkpoint: a *delegating* domain, whose admissible keywords depend on values resolved
   at call time (a converter chosen by `to_form`, for instance), is not expressible,
   because a `Domain` decides membership from the keyword alone. Such functions keep the
   permissive default. `molsysmt.basic.convert` is the live example.
@@ -75,7 +162,7 @@
   on its side. No downstream call in either consumer had to change, which is what a
   defect that only reaches users looks like.
 
-## Recent implementation note — call shape, and the passport removed (2026-08-12/13)
+### Call shape and passport removal (2026-08-12/13)
 
 - **A decorated function is now called back the way it was declared.** `fn(**bound)` lost
   `*args` entirely and mishandled positional-only parameters; `core/utils.build_call`
@@ -110,18 +197,3 @@
   two of my own counts were wrong the same way — enumerating `(module, name)` pairs
   instead of object identities inflated 13 319 decorated callables to 26 519. Count
   identities.
-
-## Open technical items
-
-- Keep collective status aligned with sibling repos and `../molsyssuite/devguide/collective_v1_checklist.md`.
-- Hold `1.0.0` tag until explicit release-owner confirmation.
-
-## 1.0.0 path alignment
-
-- `0.6.x`: integration hardening (closed).
-- `0.7.x`: API freeze (closed).
-- `0.8.x`: release candidate stabilization (closed).
-- `0.9.x`: RC consolidation (active).
-- `1.0.0`: stable release.
-
-See `devguide/ROADMAP.md` for full milestones and exit criteria.
