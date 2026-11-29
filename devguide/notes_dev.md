@@ -14,9 +14,10 @@ receiving evidence and explicit release-owner confirmation.
 
 | Work | Checkpoint state |
 | --- | --- |
-| [#1 · PyUnitWizard installation hint](https://git.uibcdf.org/MolI/argdigest/issues/1) | Commit [`cd277cd`](https://git.uibcdf.org/MolI/argdigest/commit/cd277cd44ae9a6913dcb2e9c596702b70afed17d) declares the optional `uibcdf` Conda route. All 31 focused compatibility and PyUnitWizard boundary tests passed. DepDigest's current source renders `conda install -c uibcdf pyunitwizard` and omits pip. ArgDigest still admits DepDigest 0.11.0, whose hint renderer ignores the configured channel. The tracker issue is open. |
-| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. The [SMonitor patch](evidence/smonitor_user_console_once_2026-11-28.patch) implements the proposed catalog option. The patched provider shows one user notice and keeps the `WARNING` events for each caller. The provider patch awaits review, integration, and publication. With older SMonitor, the notice can still repeat. |
+| [#1 · PyUnitWizard installation hint](https://git.uibcdf.org/MolI/argdigest/issues/1) | Commit [`cd277cd`](https://git.uibcdf.org/MolI/argdigest/commit/cd277cd44ae9a6913dcb2e9c596702b70afed17d) declares the optional `uibcdf` Conda route. All 31 focused compatibility and PyUnitWizard boundary tests passed. DepDigest's current source renders `conda install -c uibcdf pyunitwizard` and omits pip. The source audit is closed in Forgejo. The DepDigest 0.11.0 renderer ignores the configured channel and remains in scope for the dependency-floor review. |
+| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. [SMonitor PR #45](https://git.uibcdf.org/MolI/smonitor/pulls/45) carries the [saved patch](evidence/smonitor_user_console_once_2026-11-28.patch) for owner review. The patched provider shows one user notice and keeps the `WARNING` events for each caller. Installed-provider validation follows publication. |
 | [#2 · MolSysSuite policy adoption](https://git.uibcdf.org/MolI/argdigest/issues/2) | `main` uses `policy-v1.5.4`. The historical candidate `b78a87feaba0f31af71a6030d82bc204e161d053` proposes `policy-v1.6.0`. Its recorded checks apply to that candidate. The reviewed pin remains in place pending owner review of the adoption. |
+| [#25 · Configuration resolution](https://git.uibcdf.org/MolI/argdigest/issues/25) | Commit [`86c8c3f`](https://git.uibcdf.org/MolI/argdigest/commit/86c8c3fed53f69fdc103aa9d392472b5219e474d) keeps module lookups cached and reads global defaults and explicit `DigestConfig` objects directly. [Public API regressions](../tests/test_api_contract.py) cover changing the defaults object and passing a list of digester sources or a PyUnitWizard context dictionary. |
 
 ### Reproducing the Beartype checkpoint
 
@@ -64,30 +65,35 @@ Sphinx HTML build rendered the new Beartype section. Strict Sphinx builds
 for both the checkpoint and its baseline `cd277cd` reported the same three
 heading warnings in [the documentation index](../docs/index.md).
 
+### Follow-up validation
+
+SMonitor PR #45 applies the patch at `9e9b060`, based on `ff489d6`. Its
+Linux/Python 3.14.10 suite passed all 991 tests with the sibling checkouts
+present and `SMONITOR_REQUIRE_COLLECTIVE_E2E=1`.
+
+The three new ArgDigest configuration regressions failed on `6ab0b8b` and
+passed with the fix. The local ArgDigest candidate passed 513 tests with
+SMonitor at `ff489d6` and skipped the one-time notice test. With `9e9b060`
+all 514 tests passed. These runs used Beartype 0.23.1 and Pydantic 2.12.5
+from an isolated dependency directory.
+
+The ordered reproduction also passed on the committed candidate `86c8c3f`.
+Its focused check had 52 passes and one optional Beartype skip in
+`MolI_dev@3.14` with Python 3.14.10 and SMonitor at `ff489d6`. Ruff lint
+and format passed.
+[Exact test selection](https://git.uibcdf.org/MolI/argdigest/pulls/26)
+
 ### Next steps
 
-1. **Finish #23 before MolSysViewer 1.0.** Bring the saved patch and the
-   caller-level evidence to SMonitor for owner review. After the provider
-   delivers the option, repeat the fresh-kernel smoke with the installed
-   provider and record the result in ArgDigest #23 and
+1. **Finish #23 before MolSysViewer 1.0.** Track owner review in SMonitor
+   PR #45. After the provider delivers the option, repeat the fresh-kernel
+   smoke with the installed provider and record the result in ArgDigest #23 and
    [MolSysViewer #33](https://git.uibcdf.org/MolI/molsysviewer/issues/33).
-2. **Close #1 with the verified scope.** Use the source commit and the
-   `test_pyunitwizard_hint_declares_the_supported_optional_conda_route`
-   [configuration guard](../tests/test_compatibility_matrix.py) in the
-   issue disposition. Record the DepDigest 0.11.0 rendering limitation for
-   the dependency-floor review.
-3. **Track and fix the confirmed defaults-cache defect.** In the public
-   `argdigest.config` API, calling `set_defaults(DigestConfig(...))` after a
-   decorator has resolved global defaults updates `get_defaults()` while a
-   newly decorated function can still receive the cached old configuration.
-   The keyword form of `set_defaults` invalidates the cache. File the defect in
-   Forgejo, then protect the public object form with a focused regression.
-   [Configuration source](../argdigest/core/config.py)
-4. **Resume #2 with the policy owner.** Recheck the immutable published policy
+2. **Resume #2 with the policy owner.** Recheck the immutable published policy
    target and the candidate against current `main`. Review the caller, declared
    dependency routes, and current guide audit together. Record the exact
    accepted pin and the checks executed on the final commit in the issue.
-5. **Refresh the public README from release evidence.** Its current-release
+3. **Refresh the public README from release evidence.** Its current-release
    section still names 0.13.0. Track the update in Forgejo, use the verified
    [0.17.1 release record](completed_proposals/release_0_17_1.md), and check the
    coverage-lane wording against the current workflow.
@@ -100,10 +106,11 @@ to support new Forgejo identifiers before archiving Forgejo-only records.
 The [type-stub generator proposal](pending_proposals/build_stubs_compiler.md)
 remains deferred to the post-1.0 plan.
 
-### Reproducing the defaults-cache defect
+### Reproducing the defaults-cache defect on the baseline
 
-Run these tests in the given order. On 2026-11-28 the first passed and the
-second raised `DigestNotDigestedError` after inheriting cached strictness.
+Run these tests on `6ab0b8b` in the given order. On 2026-11-28 the first
+passed and the second raised `DigestNotDigestedError` after inheriting
+cached strictness.
 The second test passed in isolation during the initial investigation.
 
 ```bash
