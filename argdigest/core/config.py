@@ -58,9 +58,6 @@ def set_defaults(config: DigestConfig | None = None, **kwargs: Any) -> None:
 
         _DEFAULTS = replace(_DEFAULTS, **kwargs)
 
-    # Invalidate cache if defaults change
-    resolve_config.cache_clear()
-
 
 def get_defaults() -> DigestConfig:
     return _DEFAULTS
@@ -151,6 +148,7 @@ def load_from_file(path: str | Path) -> DigestConfig:
 
 
 def resolve_config(config: Any) -> DigestConfig:
+    """Read defaults and explicit objects directly, caching only module lookups."""
     if config is None:
         return get_defaults()
     if isinstance(config, DigestConfig):
@@ -158,7 +156,3 @@ def resolve_config(config: Any) -> DigestConfig:
     if isinstance(config, str):
         return _from_module(config)
     raise TypeError("config must be a DigestConfig, a module path string, or None")
-
-
-# Export a cached version of resolve_config too
-resolve_config = lru_cache(maxsize=128)(resolve_config)

@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import inspect
+from contextlib import nullcontext
 
 import pytest
 
 import argdigest
 from argdigest import DigestConfig, arg_digest
-from argdigest.core.config import get_defaults, set_defaults
+from argdigest.config import get_defaults, set_defaults
 
 EXPECTED_PUBLIC_API = [
     "arg_digest",
@@ -103,3 +104,60 @@ def test_config_object_controls_runtime_when_not_overridden():
 
     with pytest.raises(argdigest.DigestNotDigestedError):
         f("x")
+
+
+def test_updated_defaults_object_applies_to_new_decorations():
+    set_defaults(digestion_style="decorator", strictness="ignore")
+
+    @arg_digest(config=None)
+    def before(value):
+        return value
+
+    updated = DigestConfig(digestion_style="decorator", strictness="error")
+    set_defaults(updated)
+    assert get_defaults() is updated
+
+    @arg_digest(config=None)
+    def after(value):
+        return value
+
+    assert before("x") == "x"
+    with pytest.raises(argdigest.DigestNotDigestedError):
+        after("x")
+
+
+def test_config_object_accepts_list_of_digester_sources():
+    config = DigestConfig(
+        digestion_source=["tests.mock_molsysmt._private.digestion.argument"],
+        digestion_style="package",
+        strictness="error",
+    )
+
+    @arg_digest(config=config)
+    def select(selection):
+        return selection
+
+    assert select("protein") == "Selection: protein, Syntax: None"
+
+
+def test_config_object_passes_dictionary_to_puw_context(monkeypatch):
+    from argdigest.contrib import pyunitwizard_support
+
+    options = {"form": "pint", "standard_units": ["nm"]}
+    applied = []
+
+    def use_context(**kwargs):
+        applied.append(kwargs)
+        return nullcontext()
+
+    monkeypatch.setattr(pyunitwizard_support, "context", use_context)
+
+    @arg_digest.map(
+        config=DigestConfig(argument_digestion=False, puw_context=options),
+        value={"kind": "std", "rules": ["strip"]},
+    )
+    def f(value):
+        return value
+
+    assert f(" x ") == "x"
+    assert applied == [options]
