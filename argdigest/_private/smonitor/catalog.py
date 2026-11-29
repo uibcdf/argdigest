@@ -256,6 +256,7 @@ CODES = {
     },
     "ARG-WARN-TYPECHECK-001": {
         "title": "Type check skipped",
+        "user_console_once": True,
         "user_message": "Type checks are disabled because the optional dependency "
         "'beartype' is not available.",
         "user_hint": "Install 'beartype' to enable runtime type checking.",

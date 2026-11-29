@@ -28,6 +28,15 @@ Depending on how the host library configures output, messages can include:
 
 These fields help maintainers reproduce and resolve problems faster.
 
+### Missing optional Beartype
+
+ArgDigest emits `ARG-WARN-TYPECHECK-001` when a function requests
+`type_check=True` and Beartype is unavailable. With SMonitor's
+`user_console_once` catalog support, the `user` console shows the installation
+notice once per notebook kernel. Developer profiles and structured handlers
+still receive a warning for each affected decoration, with its caller.
+Older SMonitor versions can display the notice for each decoration.
+
 ## Do I need to configure SMonitor directly?
 
 Usually no.
