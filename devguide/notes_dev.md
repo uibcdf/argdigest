@@ -15,7 +15,7 @@ receiving evidence and explicit release-owner confirmation.
 | Work | Checkpoint state |
 | --- | --- |
 | [#1 · PyUnitWizard installation hint](https://git.uibcdf.org/MolI/argdigest/issues/1) | Commit [`cd277cd`](https://git.uibcdf.org/MolI/argdigest/commit/cd277cd44ae9a6913dcb2e9c596702b70afed17d) declares the optional `uibcdf` Conda route. All 31 focused compatibility and PyUnitWizard boundary tests passed. DepDigest's current source renders `conda install -c uibcdf pyunitwizard` and omits pip. The source audit is closed in Forgejo. The DepDigest 0.11.0 renderer ignores the configured channel and remains in scope for the dependency-floor review. |
-| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. [SMonitor PR #44](https://git.uibcdf.org/MolI/smonitor/pulls/44) integrated the provider change at [`39b93d4`](https://git.uibcdf.org/MolI/smonitor/commit/39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf). Its exact candidate passed 993 source tests and all five ArgDigest diagnostics checks with a local wheel. The public package and fresh-kernel receiving check are pending. |
+| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. [SMonitor PR #44](https://git.uibcdf.org/MolI/smonitor/pulls/44) integrated the provider change at [`39b93d4`](https://git.uibcdf.org/MolI/smonitor/commit/39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf). The fresh-kernel guard and all five diagnostics tests passed on the verified development revisions. [MolSysViewer #349](https://git.uibcdf.org/MolI/molsysviewer/issues/349) records the accepted JupyterLab check. |
 | [#2 · MolSysSuite policy adoption](https://git.uibcdf.org/MolI/argdigest/issues/2) | Commit [`e306797`](https://git.uibcdf.org/MolI/argdigest/commit/e306797184d72fb461419130c2a125928cb87b91) pins `policy-v1.6.0` and records the reviewed workflow digest in `devtools/dependency_routes.toml`. The frozen conformance and separate current-guide audit passed on that commit. |
 | [#25 · Configuration resolution](https://git.uibcdf.org/MolI/argdigest/issues/25) | Commit [`86c8c3f`](https://git.uibcdf.org/MolI/argdigest/commit/86c8c3fed53f69fdc103aa9d392472b5219e474d) keeps module lookups cached and reads global defaults and explicit `DigestConfig` objects directly. [Public API regressions](../tests/test_api_contract.py) cover changing the defaults object and passing a list of digester sources or a PyUnitWizard context dictionary. |
 | [#27 · README release and coverage](https://git.uibcdf.org/MolI/argdigest/issues/27) | The [README](../README.md) identifies the public 0.17.1 release, its installed Conda qualification, its Zenodo version DOI, and the scope of the last uploaded Codecov report. |
@@ -57,8 +57,7 @@ The smoke on 2026-11-28 passed this check with MolSysViewer
 
 The checkpoint checks are focused source evidence. The complete validation
 for this checkpoint belongs to the weekly manual Linux/Python 3.14 cycle
-on Ixtlilton. An installed SMonitor package and downstream acceptance remain
-separate gates for the notebook change.
+on Ixtlilton.
 [MolI Git operations](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md#interim-manual-linux-validation)
 
 The reporting index check, all six reporting tests, and Ruff passed. The
@@ -109,16 +108,28 @@ GitHub CLI metadata because the available CLI was 2.46.0 and GH Run Receptor
 requires 2.48.0 or newer.
 [Codecov report](https://app.codecov.io/gh/uibcdf/argdigest/commit/7e92a06ebbfe8ab7bbb142fe01bf5dc10427d939) · [GitHub Actions run](https://github.com/uibcdf/argdigest/actions/runs/42963336059)
 
-### Maintenance and resumption
+### Git source receiving for #23
 
-Resume #23 when SMonitor publishes a package with the one-time console notice
-on the `uibcdf` channel. The latest observed public SMonitor package at
-this checkpoint is `0.23.0`. With the new published package installed, display
-the `dialanine` demo in two cells of a fresh JupyterLab kernel without Beartype.
-Verify one notice and its installation hint, plus widget output from both cells.
-Record the installed SMonitor version and the result in ArgDigest #23 and
-[MolSysViewer #349](https://git.uibcdf.org/MolI/molsysviewer/issues/349) before
-closing #23.
+SMonitor's next delivery will be a Git tag during the MolI Conda publication pause.
+The latest SMonitor tag observed in Forgejo was `0.23.0`, at `ed3231c`, which
+precedes the merged console change at `39b93d4`.
+
+On 2026-11-28 the receiving check used `MolI_dev@3.14`, Python 3.14.10 and
+ipykernel 7.4.0 without Beartype. It used ArgDigest
+`74b15e350d1ef42d0b202d26f8b57641f5ae4c27`, SMonitor
+`39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf`, and MolSysViewer
+`caf46f76a6758d96b4a63a8a393588a2670ff968`. The SMonitor and MolSysViewer
+imports came from temporary snapshots of their verified `origin/main` commits.
+
+The MolSysViewer fresh-kernel guard passed. Its two `dialanine` cells emitted
+distinct widget references, with one Beartype notice and its hint in the first
+cell and zero copies in the second. The five ArgDigest tests in
+`tests/test_optional_typecheck_diagnostics.py` passed, including separate
+structured warning events for each caller. The MolSysViewer maintainer's
+independent JupyterLab check records both rendered canvases.
+[MolSysViewer receiving evidence](https://git.uibcdf.org/MolI/molsysviewer/issues/349)
+
+### Maintenance and resumption
 
 Forgejo report identifiers and the DepDigest dependency floor remain
 maintenance follow-ups. Keep the internal tracker link with each handoff and
