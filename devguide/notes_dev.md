@@ -15,8 +15,8 @@ receiving evidence and explicit release-owner confirmation.
 | Work | Checkpoint state |
 | --- | --- |
 | [#1 · PyUnitWizard installation hint](https://git.uibcdf.org/MolI/argdigest/issues/1) | Commit [`cd277cd`](https://git.uibcdf.org/MolI/argdigest/commit/cd277cd44ae9a6913dcb2e9c596702b70afed17d) declares the optional `uibcdf` Conda route. All 31 focused compatibility and PyUnitWizard boundary tests passed. DepDigest's current source renders `conda install -c uibcdf pyunitwizard` and omits pip. The source audit is closed in Forgejo. The DepDigest 0.11.0 renderer ignores the configured channel and remains in scope for the dependency-floor review. |
-| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. [SMonitor PR #45](https://git.uibcdf.org/MolI/smonitor/pulls/45) carries the [saved patch](evidence/smonitor_user_console_once_2026-11-28.patch) for owner review. The patched provider shows one user notice and keeps the `WARNING` events for each caller. Installed-provider validation follows publication. |
-| [#2 · MolSysSuite policy adoption](https://git.uibcdf.org/MolI/argdigest/issues/2) | `main` uses `policy-v1.5.4`. The historical candidate `b78a87feaba0f31af71a6030d82bc204e161d053` proposes `policy-v1.6.0`. Its recorded checks apply to that candidate. The reviewed pin remains in place pending owner review of the adoption. |
+| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. [SMonitor PR #44](https://git.uibcdf.org/MolI/smonitor/pulls/44) carries the [saved patch](evidence/smonitor_user_console_once_2026-11-28.patch) and the review corrections. PR #45 closed as a duplicate. Installed-provider validation follows publication. |
+| [#2 · MolSysSuite policy adoption](https://git.uibcdf.org/MolI/argdigest/issues/2) | Commit [`e306797`](https://git.uibcdf.org/MolI/argdigest/commit/e306797184d72fb461419130c2a125928cb87b91) pins `policy-v1.6.0` and records the reviewed workflow digest in `devtools/dependency_routes.toml`. The frozen conformance and separate current-guide audit passed on that commit. |
 | [#25 · Configuration resolution](https://git.uibcdf.org/MolI/argdigest/issues/25) | Commit [`86c8c3f`](https://git.uibcdf.org/MolI/argdigest/commit/86c8c3fed53f69fdc103aa9d392472b5219e474d) keeps module lookups cached and reads global defaults and explicit `DigestConfig` objects directly. [Public API regressions](../tests/test_api_contract.py) cover changing the defaults object and passing a list of digester sources or a PyUnitWizard context dictionary. |
 
 ### Reproducing the Beartype checkpoint
@@ -67,7 +67,7 @@ heading warnings in [the documentation index](../docs/index.md).
 
 ### Follow-up validation
 
-SMonitor PR #45 applies the patch at `9e9b060`, based on `ff489d6`. Its
+SMonitor PR #45 tested the patch at `9e9b060`, based on `ff489d6`. Its
 Linux/Python 3.14.10 suite passed all 991 tests with the sibling checkouts
 present and `SMONITOR_REQUIRE_COLLECTIVE_E2E=1`.
 
@@ -83,17 +83,28 @@ Its focused check had 52 passes and one optional Beartype skip in
 and format passed.
 [Exact test selection](https://git.uibcdf.org/MolI/argdigest/pulls/26)
 
+### MolSysSuite policy validation
+
+The published `policy-v1.6.0` tag object `4d20cfc2e6d2aff783561410f23f69d660bca92e`
+resolves to `698fbdfd4b0a53b6b7cc49815e1102cd9c117749` in Forgejo and GitHub.
+On ArgDigest `e306797`, that frozen checker passed. The separate guide and
+instruction audit at MolSysSuite `115f9a8` verified the common guide and
+both contributor instruction files. The live inventory found the policy caller
+and all five registered guide copies current using the registered checkout names.
+
+The dependency preflight at `43b9f94` verified all 17 declared routes.
+Ruff 0.16.5, the report index check, and 27 administrative tests passed on
+Ixtlilton with Python 3.14.10 in `MolI_dev@3.14`. Complete source validation
+follows the weekly manual cycle.
+[MolSysSuite rollout](https://git.uibcdf.org/MolI/molsyssuite/issues/17)
+
 ### Next steps
 
 1. **Finish #23 before MolSysViewer 1.0.** Track owner review in SMonitor
-   PR #45. After the provider delivers the option, repeat the fresh-kernel
+   PR #44. After the provider delivers the option, repeat the fresh-kernel
    smoke with the installed provider and record the result in ArgDigest #23 and
-   [MolSysViewer #33](https://git.uibcdf.org/MolI/molsysviewer/issues/33).
-2. **Resume #2 with the policy owner.** Recheck the immutable published policy
-   target and the candidate against current `main`. Review the caller, declared
-   dependency routes, and current guide audit together. Record the exact
-   accepted pin and the checks executed on the final commit in the issue.
-3. **Refresh the public README from release evidence.** Its current-release
+   [MolSysViewer #349](https://git.uibcdf.org/MolI/molsysviewer/issues/349).
+2. **Refresh the public README from release evidence.** Its current-release
    section still names 0.13.0. Track the update in Forgejo, use the verified
    [0.17.1 release record](completed_proposals/release_0_17_1.md), and check the
    coverage-lane wording against the current workflow.
