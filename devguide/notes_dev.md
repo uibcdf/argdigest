@@ -5,8 +5,8 @@
 Reviewed on 2026-11-28. Forgejo owns internal development and issue tracking.
 The most recent verified public release in the repository is
 [0.17.1](completed_proposals/release_0_17_1.md), qualified for Python 3.11–3.14
-on Linux, macOS arm64, and Windows. The current work prepares consumer fixes
-for stabilization toward 1.0.0. Tagging 1.0.0 still requires collective
+on Linux, macOS arm64, and Windows. ArgDigest enters a maintenance pause
+after the README refresh. Tagging 1.0.0 requires collective
 receiving evidence and explicit release-owner confirmation.
 [Issue tracking](ISSUE_TRACKING.md) · [Stability checklist](1.0.0_checklist.md)
 
@@ -15,9 +15,10 @@ receiving evidence and explicit release-owner confirmation.
 | Work | Checkpoint state |
 | --- | --- |
 | [#1 · PyUnitWizard installation hint](https://git.uibcdf.org/MolI/argdigest/issues/1) | Commit [`cd277cd`](https://git.uibcdf.org/MolI/argdigest/commit/cd277cd44ae9a6913dcb2e9c596702b70afed17d) declares the optional `uibcdf` Conda route. All 31 focused compatibility and PyUnitWizard boundary tests passed. DepDigest's current source renders `conda install -c uibcdf pyunitwizard` and omits pip. The source audit is closed in Forgejo. The DepDigest 0.11.0 renderer ignores the configured channel and remains in scope for the dependency-floor review. |
-| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. [SMonitor PR #44](https://git.uibcdf.org/MolI/smonitor/pulls/44) carries the [saved patch](evidence/smonitor_user_console_once_2026-11-28.patch) and the review corrections. PR #45 closed as a duplicate. Installed-provider validation follows publication. |
+| [#23 · Beartype notice in MolSysViewer](https://git.uibcdf.org/MolI/argdigest/issues/23) | Consumer commit [`399d4e2`](https://git.uibcdf.org/MolI/argdigest/commit/399d4e27a08ac24b19221ace53af44e03a42c3d4) declares `user_console_once` for `ARG-WARN-TYPECHECK-001`. [SMonitor PR #44](https://git.uibcdf.org/MolI/smonitor/pulls/44) integrated the provider change at [`39b93d4`](https://git.uibcdf.org/MolI/smonitor/commit/39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf). Its exact candidate passed 993 source tests and all five ArgDigest diagnostics checks with a local wheel. The public package and fresh-kernel receiving check are pending. |
 | [#2 · MolSysSuite policy adoption](https://git.uibcdf.org/MolI/argdigest/issues/2) | Commit [`e306797`](https://git.uibcdf.org/MolI/argdigest/commit/e306797184d72fb461419130c2a125928cb87b91) pins `policy-v1.6.0` and records the reviewed workflow digest in `devtools/dependency_routes.toml`. The frozen conformance and separate current-guide audit passed on that commit. |
 | [#25 · Configuration resolution](https://git.uibcdf.org/MolI/argdigest/issues/25) | Commit [`86c8c3f`](https://git.uibcdf.org/MolI/argdigest/commit/86c8c3fed53f69fdc103aa9d392472b5219e474d) keeps module lookups cached and reads global defaults and explicit `DigestConfig` objects directly. [Public API regressions](../tests/test_api_contract.py) cover changing the defaults object and passing a list of digester sources or a PyUnitWizard context dictionary. |
+| [#27 · README release and coverage](https://git.uibcdf.org/MolI/argdigest/issues/27) | The [README](../README.md) identifies the public 0.17.1 release, its installed Conda qualification, its Zenodo version DOI, and the scope of the last uploaded Codecov report. |
 
 ### Reproducing the Beartype checkpoint
 
@@ -98,20 +99,31 @@ Ixtlilton with Python 3.14.10 in `MolI_dev@3.14`. Complete source validation
 follows the weekly manual cycle.
 [MolSysSuite rollout](https://git.uibcdf.org/MolI/molsyssuite/issues/17)
 
-### Next steps
+### README and coverage verification
 
-1. **Finish #23 before MolSysViewer 1.0.** Track owner review in SMonitor
-   PR #44. After the provider delivers the option, repeat the fresh-kernel
-   smoke with the installed provider and record the result in ArgDigest #23 and
-   [MolSysViewer #349](https://git.uibcdf.org/MolI/molsysviewer/issues/349).
-2. **Refresh the public README from release evidence.** Its current-release
-   section still names 0.13.0. Track the update in Forgejo, use the verified
-   [0.17.1 release record](completed_proposals/release_0_17_1.md), and check the
-   coverage-lane wording against the current workflow.
+On 2026-11-28, public Codecov showed the complete `main` report for
+`7e92a06ebbfe8ab7bbb142fe01bf5dc10427d939` at 94.75% and rendered a 95% badge.
+The Linux and Python 3.14 job completed its upload in GitHub Actions run
+`42963336059` for that source commit. The upload was checked with native
+GitHub CLI metadata because the available CLI was 2.46.0 and GH Run Receptor
+requires 2.48.0 or newer.
+[Codecov report](https://app.codecov.io/gh/uibcdf/argdigest/commit/7e92a06ebbfe8ab7bbb142fe01bf5dc10427d939) · [GitHub Actions run](https://github.com/uibcdf/argdigest/actions/runs/42963336059)
 
-The report validator still accepts only historical GitHub identifiers. Keep
-the internal tracker link with each handoff and update the reporting workflow
-to support new Forgejo identifiers before archiving Forgejo-only records.
+### Maintenance and resumption
+
+Resume #23 when SMonitor publishes a package with the one-time console notice
+on the `uibcdf` channel. The latest observed public SMonitor package at
+this checkpoint is `0.23.0`. With the new published package installed, display
+the `dialanine` demo in two cells of a fresh JupyterLab kernel without Beartype.
+Verify one notice and its installation hint, plus widget output from both cells.
+Record the installed SMonitor version and the result in ArgDigest #23 and
+[MolSysViewer #349](https://git.uibcdf.org/MolI/molsysviewer/issues/349) before
+closing #23.
+
+Forgejo report identifiers and the DepDigest dependency floor remain
+maintenance follow-ups. Keep the internal tracker link with each handoff and
+add Forgejo identifier support to the reporting validator before archiving
+Forgejo-only records.
 [Reporting protocol](reporting_protocol.md)
 
 The [type-stub generator proposal](pending_proposals/build_stubs_compiler.md)

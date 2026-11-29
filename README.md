@@ -5,13 +5,16 @@
 [![Python 3.11 | 3.12 | 3.13 | 3.14](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB?logo=python&logoColor=white)](https://github.com/uibcdf/molsyssuite/blob/main/devguide/python_policy.md)
 [![License](https://img.shields.io/github/license/uibcdf/argdigest)](https://github.com/uibcdf/argdigest/blob/main/LICENSE)
 [![Tests](https://github.com/uibcdf/argdigest/actions/workflows/CI.yaml/badge.svg?branch=main)](https://github.com/uibcdf/argdigest/actions/workflows/CI.yaml)
-[![Codecov](https://codecov.io/github/uibcdf/argdigest/graph/badge.svg)](https://codecov.io/github/uibcdf/argdigest)
+[![Codecov](https://codecov.io/gh/uibcdf/argdigest/branch/main/graph/badge.svg)](https://app.codecov.io/gh/uibcdf/argdigest)
 [![Documentation](https://github.com/uibcdf/argdigest/actions/workflows/sphinx_docs_to_gh_pages.yaml/badge.svg)](https://www.uibcdf.org/argdigest/)
 [![GitHub release](https://img.shields.io/github/v/release/uibcdf/argdigest)](https://github.com/uibcdf/argdigest/releases/latest)
 [![Conda](https://img.shields.io/conda/vn/uibcdf/argdigest)](https://anaconda.org/uibcdf/argdigest)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22892325.svg)](https://doi.org/10.5281/zenodo.22892325)
 
-Coverage: ArgDigest Python tests, uploaded by the routine Linux/Python 3.13 CI lane. The badge reflects the last uploaded report, which may lag later direct or skip-CI commits; it does not certify a full matrix or scientific correctness.
+The Codecov badge shows the last uploaded coverage report for ArgDigest's
+Python tests. The coverage job in GitHub Actions is configured for Linux and
+Python 3.14. The report may lag later direct pushes or commits that skip CI
+and covers the tests run for that upload.
 
 *Digesting function arguments into clear, reliable contracts.*
 
@@ -74,9 +77,8 @@ pip install -e ".[pyunitwizard]"
 pip install -e ".[all]"
 ```
 
-ArgDigest core supports Python 3.14. The optional PyUnitWizard integration remains
-subject to PyUnitWizard's separate Python 3.14 transition; do not assume that extra
-is available in a 3.14 environment yet.
+The `0.17.1` installed-package checks exercised the optional integration
+with PyUnitWizard `0.27.0` on Python 3.14.
 
 ## Quick example
 
@@ -155,14 +157,16 @@ Current macOS support is limited to Apple Silicon (arm64). Intel-based macOS
 (x86_64) is outside the supported matrix. Concrete user demand may reopen
 [the MolSysSuite decision](https://github.com/uibcdf/molsyssuite/issues/59).
 
-- Current public tag: `0.13.0`, supporting Python 3.11--3.14.
-- The `uibcdf` channel serves one `noarch` Conda artifact for all supported
-  platforms and interpreters. The previous 0.12.1 line supported 3.11--3.13.
-- The DOI badge identifies the project. Zenodo version DOI
-  `10.5281/zenodo.22892326` archives the 0.13.0 source snapshot, not the
-  Conda package.
-- `1.0.0` tagging is intentionally gated by explicit release-owner confirmation.
-- Go/no-go evidence pack: `devguide/1.0.0_go_no_go_pack.md`.
+- ArgDigest `0.17.1` is the current public release. Its Conda artifact was
+  verified on Linux, macOS arm64, and Windows with Python 3.11 through 3.14.
+  [GitHub release](https://github.com/uibcdf/argdigest/releases/tag/0.17.1)
+- The `uibcdf` channel distributes one `noarch` Conda artifact for `0.17.1`.
+  [Conda package files](https://anaconda.org/uibcdf/argdigest/files)
+- The DOI badge identifies the project. The version DOI
+  `10.5281/zenodo.23991088` archives the `0.17.1` source snapshot.
+  [Zenodo record](https://doi.org/10.5281/zenodo.23991088)
+- Tagging `1.0.0` requires collective validation and explicit release-owner
+  confirmation. [Stability checklist](devguide/1.0.0_checklist.md)
 
 ## License
 
