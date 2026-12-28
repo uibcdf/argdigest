@@ -21,6 +21,29 @@ def test_report_metadata_and_lifecycle_are_valid():
     assert errors == []
 
 
+def test_report_issue_belongs_to_argdigest_on_the_named_tracker():
+    tracker = "https://git.uibcdf.org/MolI/argdigest/issues/"
+    assert devguide_reports.ISSUE.fullmatch(tracker + "28")
+    assert devguide_reports.ISSUE.fullmatch("uibcdf/argdigest#28")
+    for invalid in (
+        tracker + "0",
+        tracker + "28/comments",
+        "https://example.org/MolI/argdigest/issues/28",
+        "https://git.uibcdf.org/MolI/smonitor/issues/28",
+        "MolI/argdigest#28",
+    ):
+        assert not devguide_reports.ISSUE.fullmatch(invalid)
+
+    cross_reference = devguide_reports.CROSS_REPOSITORY_ISSUE
+    assert cross_reference.fullmatch(
+        "https://git.uibcdf.org/MolI/MolSysSuite/issues/11"
+    )
+    assert cross_reference.fullmatch("uibcdf/molsyssuite#11")
+    assert not cross_reference.fullmatch(
+        "https://git.uibcdf.org/MolI/smonitor/issues/0"
+    )
+
+
 def test_generated_report_indexes_are_current():
     completed = subprocess.run(
         [sys.executable, "devtools/devguide_index.py", "--check"],

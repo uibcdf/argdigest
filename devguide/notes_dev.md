@@ -131,11 +131,9 @@ independent JupyterLab check records both rendered canvases.
 
 ### Maintenance and resumption
 
-Forgejo report identifiers and the DepDigest dependency floor remain
-maintenance follow-ups. Keep the internal tracker link with each handoff and
-add Forgejo identifier support to the reporting validator before archiving
-Forgejo-only records.
-[Reporting protocol](reporting_protocol.md)
+The DepDigest dependency floor remains a maintenance follow-up. As of
+2026-12-27 the [reporting protocol](reporting_protocol.md) and index support
+Forgejo issue URLs alongside historical GitHub identifiers.
 
 The [type-stub generator proposal](pending_proposals/build_stubs_compiler.md)
 remains deferred to the post-1.0 plan.

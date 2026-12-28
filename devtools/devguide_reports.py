@@ -13,8 +13,11 @@ OPEN_STATUSES = ("active", "partial", "blocked", "open")
 CLOSED_STATUSES = ("resolved", "withdrawn", "superseded")
 VERIFICATIONS = {"reproduced", "measured", "inspected", "upstream", "asserted"}
 SEVERITIES = {"critical", "high", "medium", "low"}
-ISSUE = re.compile(r"^uibcdf/argdigest#[1-9]\d*$")
-CROSS_REPOSITORY_ISSUE = re.compile(r"^uibcdf/[\w.-]+#[1-9]\d*$")
+TRACKER = "https://git.uibcdf.org/MolI/argdigest/issues/"
+ISSUE = re.compile(rf"(?:{re.escape(TRACKER)}|uibcdf/argdigest#)[1-9][0-9]*")
+CROSS_REPOSITORY_ISSUE = re.compile(
+    r"(?:https://git\.uibcdf\.org/MolI/[\w.-]+/issues/|uibcdf/[\w.-]+#)[1-9][0-9]*"
+)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PYTHON_IDENTIFIER = re.compile(r"^[A-Za-z_]\w*$")
 GUARD_POLICY_EFFECTIVE_DATE = "2026-09-20"
@@ -178,7 +181,9 @@ def validate_report(report: Report) -> list[str]:
             errors.append(f"{prefix}: {key} is missing or empty")
 
     if not ISSUE.fullmatch(str(fields.get("issue", ""))):
-        errors.append(f"{prefix}: issue must be uibcdf/argdigest#<positive integer>")
+        errors.append(
+            f"{prefix}: issue must be {TRACKER}<number> or uibcdf/argdigest#<number>"
+        )
     if not DATE.fullmatch(str(fields.get("opened", ""))):
         errors.append(f"{prefix}: opened must be an ISO date")
 

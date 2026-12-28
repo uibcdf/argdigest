@@ -1,6 +1,6 @@
 ---
 summary: Replace this with one clear sentence.
-issue: uibcdf/argdigest#000
+issue: https://git.uibcdf.org/MolI/argdigest/issues/<number>
 status: open
 opened: YYYY-MM-DD
 closed:

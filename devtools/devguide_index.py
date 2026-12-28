@@ -12,6 +12,7 @@ from devguide_reports import (
     LEGACY_ARCHIVE,
     OPEN_STATUSES,
     ROOT,
+    TRACKER,
     Report,
     validate_all,
 )
@@ -26,6 +27,8 @@ INDEXES = {
 
 
 def _issue_link(reference: str) -> str:
+    if reference.startswith(TRACKER):
+        return f"[Forgejo #{reference.removeprefix(TRACKER)}]({reference})"
     repository, number = reference.rsplit("#", 1)
     return f"[#{number}](https://github.com/{repository}/issues/{number})"
 

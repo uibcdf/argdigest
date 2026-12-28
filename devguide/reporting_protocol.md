@@ -6,15 +6,13 @@ That central policy owns the shared meanings; this document maps them to ArgDige
 ## Ownership and identity
 
 Use the [ArgDigest Forgejo tracker](https://git.uibcdf.org/MolI/argdigest/issues)
-for internal bugs and proposals. Public and historical reports retain their
-GitHub references. Use a full URL for new cross-repository Forgejo references
-and the original identifier for historical records.
-[Issue tracking and migration mappings](ISSUE_TRACKING.md)
+for internal bugs and proposals. Set `issue` to the full Forgejo URL
+`https://git.uibcdf.org/MolI/argdigest/issues/<number>`. Use full Forgejo
+issue URLs in `blocked_by` and `supersedes` as well.
 
-The queue validator currently accepts `uibcdf/argdigest#<number>` in report
-metadata. Imported issues can be linked through the migration mappings.
-Forgejo-only reports still need validator support. The current development
-checkpoint carries the issue links and handoff evidence for that work.
+Public and historical records keep their GitHub identifiers such as
+`uibcdf/argdigest#28`. The same number can refer to different work on
+each tracker. See the [migration mappings](ISSUE_TRACKING.md).
 
 Every queued document must have an owning issue. Not every incoming issue needs a
 document: create one after triage when the theme needs durable analysis.
