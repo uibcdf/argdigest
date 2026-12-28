@@ -1,9 +1,10 @@
 # Conda release routes
 
-## Planned 0.18.0
+## 0.18.0 source tagged, Conda pending
 
 [Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42) tracks the
-staged noarch build-0 candidate. Keep all 12 source, 12 full installed and
+staged noarch build-0 candidate for the [0.18.0 source](pending_proposals/release_0_18_0.md).
+Use the tagged commit `35b40ab` for that version. Keep all 12 source, 12 full installed and
 12 minimal installed cells. The full profile retains SMonitor 0.22.1,
 DepDigest 0.15.1 and PyUnitWizard 0.27.0. The NumPy-free profile uses
 SMonitor 0.16.0 and DepDigest 0.12.0. The temporary manual publication

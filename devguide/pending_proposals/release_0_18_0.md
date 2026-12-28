@@ -1,10 +1,10 @@
 ---
-summary: Prepare and qualify the 0.18.0 release for every supported platform.
+summary: Finish staged Conda qualification for the 0.18.0 source tag.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/42
-status: active
+status: partial
 opened: 2026-12-27
 closed:
-verification: inspected
+verification: measured
 area: [release, compatibility, performance]
 guard:
 normative:
@@ -16,32 +16,40 @@ supersedes: []
 
 ## What
 
-Prepare build 0 from the [reviewed changes](../collective_evidence_pack.md)
-since 0.17.1. The [release notes](../0.18.0_release_notes_draft.md) describe
-the named-rule audit, CLI exit codes, DepDigest minimum and upgrade steps.
-On 2026-12-27 the maintainer selected 0.18.0 for these client-visible changes.
-The public release remains 0.17.1. Publication requires a separate decision
-on the qualified candidate.
+The maintainer approved [source tagging only](https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19850)
+on 2026-12-27. The annotated [0.18.0 tag](https://git.uibcdf.org/MolI/argdigest/src/tag/0.18.0)
+points to `35b40ab21eac2a214711399fae8528d2b9cc6bfc`. All 421 paths and
+file contents in the [Forgejo archive](https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19862)
+matched that Git export. See the [upgrade notes](../0.18.0_release_notes_draft.md)
+and [source receipt](../evidence/release_0_18_0_source_2026-12-27.json).
 
-The 0.17.2 wheel from [`a088543`](https://git.uibcdf.org/MolI/argdigest/commit/a08854335b965bf34572268aca62e950f3d72e19)
-was a local rehearsal. Repeat the checks with the 0.18.0 source and artifact.
+The public Conda baseline remains [0.17.1](../completed_proposals/release_0_17_1.md).
+No 0.18.0 Conda file has been built or promoted. Keep this report open
+through verification of the public file.
 
 ## How
 
 The [plan](../../devtools/conda-build/release_plan.toml) retains a single
 staged noarch artifact for Python 3.11–3.14 on Linux x86_64, macOS arm64
-and Windows x86_64. Check all 17 dependency routes before building.
+and Windows x86_64. Start from the tagged commit even when `main` advances.
+Recheck all 17 dependency routes before building.
 The [temporary operating policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md)
 only permits manual publication of a Linux/Python 3.14 build. Retain this
 candidate's broader target and keep local validation separate from staging.
 
-Record immutable source, command, environment, exits, skipped tests and
-artifact hashes in [Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42).
-For a local rehearsal, export the exact tree, apply
-`devtools/conda-build/freeze_project_version.py 0.18.0` in the disposable
-export, build a wheel and run the installed checks from a separate directory.
-Use the approved Ixtlilton turn and isolated prefixes. Keep the public
-provider profile distinct from editable siblings.
+### Retrieving the evidence
+
+The [0.18.0 validation comment](https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19800)
+has the private archive `argdigest-0.18.0-35b40ab-local-validation.zip`.
+Check the download against the source receipt, extract it and run
+`sha256sum -c SHA256SUMS` inside `0.18.0-35b40ab/`. The final reports
+are `evidence/source.xml` and `evidence/final-installed.xml`. Scripts
+refer to disposable paths. Reserve a fresh Ixtlilton turn for full reruns.
+
+The [earlier 0.17.2 rehearsal](https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19279)
+at `a088543` has its own attachment. The initial audit at `7704029` is
+attached to [#42](https://git.uibcdf.org/MolI/argdigest/issues/42).
+Use those two only for historical comparisons.
 
 ### Installed integration coverage
 
@@ -61,20 +69,22 @@ The reduced binding work must preserve actual arguments, diagnostics and
 client behavior. [Measured examples](../completed_proposals/validated_call_overhead.md)
 include two small MolSysMT queries. The DepDigest minimum changes from
 0.11.0 to 0.12.0. The [suite impact issue](https://git.uibcdf.org/MolI/MolSysSuite/issues/153)
-and [registry review](https://git.uibcdf.org/MolI/MolSysSuite/pulls/154)
-track adoption separately.
+records the [registry review](https://git.uibcdf.org/MolI/MolSysSuite/pulls/154)
+and the consumer handoff. Follow [Praxis #30](https://git.uibcdf.org/MolI/praxis/issues/30)
+for the client constraint that excludes 0.18.0.
 
 ## Acceptance criteria
 
-- Verify the exact source, policy, dependency routes, CLI, wheel and all
-  twelve source cells. Run the quiet-call guards with real provider versions.
-- Retain the original staged file, SHA-256, resource checks and producer
+- [x] Verify the source tag, archive, policy, dependency routes, CLI,
+  local wheel, both local profiles and [quiet calls](../collective_evidence_pack.md).
+- [x] Notify [MolSysSuite #157](https://git.uibcdf.org/MolI/MolSysSuite/issues/157)
+  and [MolI #112](https://git.uibcdf.org/MolI/MolI/issues/112) of the source tag.
+- [ ] Run the twelve source cells on the tagged commit. Stage noarch build 0
+  through the reviewed route and record the exact inputs in Forgejo #42.
+- [ ] Retain the original staged file, SHA-256, resource checks and producer
   receipts. Exercise that file across twelve full and twelve NumPy-free
   installed cells. Keep the 28 nested-signal tests in the full profile.
-- Confirm release approval before tagging. Recheck citation metadata and
-  record the actual release date when known. If a source change is needed,
-  repeat qualification on that revision.
-- Verify the original file on the public channel and in its solver index,
-  exercise a fresh installation, check the source archive separately and
-  send the release-specific MolSysSuite notice. Update public claims only
-  with verified results.
+- [ ] Obtain a separate publication decision and promote the validated file.
+  Verify its public digest, solver index and fresh installation. Record the
+  actual publication date and update both notices and the public claims.
+  If source changes are necessary, preserve the tag and qualify a new version.

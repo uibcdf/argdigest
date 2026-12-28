@@ -149,7 +149,7 @@ Runtime/config files:
 
 - User + developer docs: [uibcdf.org/argdigest](https://uibcdf.org/argdigest)
 - Compatibility matrix: `docs/content/developer/compatibility-matrix.md`
-- Internal roadmap and implementation notes: `devguide/`
+- [Development checkpoint](devguide/README.md) and [guide index](devguide/index.md)
 
 ## Current release status
 
@@ -157,7 +157,9 @@ Current macOS support is limited to Apple Silicon (arm64). Intel-based macOS
 (x86_64) is outside the supported matrix. Concrete user demand may reopen
 [the MolSysSuite decision](https://github.com/uibcdf/molsyssuite/issues/59).
 
-- ArgDigest `0.17.1` is the current public release. Its Conda artifact was
+- The [0.18.0 source tag](devguide/0.18.0_release_notes_draft.md) was created
+  on 2026-12-27. Conda qualification is pending.
+- ArgDigest `0.17.1` is the current public Conda release. Its artifact was
   verified on Linux, macOS arm64, and Windows with Python 3.11 through 3.14.
   [GitHub release](https://github.com/uibcdf/argdigest/releases/tag/0.17.1)
 - The `uibcdf` channel distributes one `noarch` Conda artifact for `0.17.1`.

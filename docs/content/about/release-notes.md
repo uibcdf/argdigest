@@ -1,6 +1,9 @@
 # Release notes
 
-## 0.18.0 (in preparation)
+## 0.18.0 (source tag)
+
+Tagged on 2026-12-27. Conda qualification is pending. The verified
+package in the UIBCDF Conda channel remains 0.17.1.
 
 - `argdigest audit` now identifies the function, argument and pipeline kind
   for each unregistered named rule without running the pipeline. Failed

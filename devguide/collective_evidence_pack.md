@@ -32,7 +32,45 @@ This document is the cross-repo handoff artifact for collective validation with:
 
 ## Current local checkpoint · 2026-12-27
 
-Last release 0.17.1. Comparison baseline
+The [source receipt](evidence/release_0_18_0_source_2026-12-27.json) records
+the annotated 0.18.0 tag, commit `35b40ab`, archive checks and private
+evidence digests. The [validation report](https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19800)
+includes the exact inputs and commands. See the [release record](pending_proposals/release_0_18_0.md)
+for retrieval instructions and outstanding Conda checks.
+
+The source and installed scientific suites passed the same 578 tests with
+zero skips on Linux x86_64 and Python 3.14.10. Each included 28 nested-signal
+checks and the collective error path. The installed core passed without NumPy
+using SMonitor 0.16.0 and DepDigest 0.12.0. Both installations detected an
+unregistered named rule and returned status 1. The three expected missing
+digester warnings and three existing Sphinx heading warnings remain visible
+in the logs.
+
+### Cost and console output
+
+The [benchmark](../devtools/README.md#measure-repeated-calls) compared the
+verified public 0.17.1 files and the 0.18.0 wheel in the same scientific
+environment on one logical CPU. Each value is the median thread CPU time
+in microseconds per call across 28 samples of 2,400 calls. The two versions
+ran in both orders using eight fresh interpreters.
+
+| Call | 0.17.1 | 0.18.0 |
+| --- | ---: | ---: |
+| Decorated, no processing | 16.142 | 2.304 |
+| Integer conversion | 18.235 | 10.892 |
+| Strip pipeline | 30.138 | 19.020 |
+| Strip with positional bypass | 9.413 | 2.341 |
+| Strip with named bypass | 2.486 | 2.606 |
+
+The named bypass in the last row took 0.120 µs longer on this host.
+A separate probe checked 8,240 successful calls per version. Every return
+value matched and both stdout and stderr stayed empty. Preserve these checks
+when revisiting performance. Consumer acceptance and [1.0.0 approval](1.0.0_checklist.md)
+remain with their respective owners.
+
+## Earlier stabilization run · 2026-12-27
+
+Public Conda baseline 0.17.1. Comparison source
 [`7704029`](https://git.uibcdf.org/MolI/argdigest/commit/7704029e03c4fd4ac46c22164f6b6ea6f35b0314).
 Runtime under review
 [`aa54110`](https://git.uibcdf.org/MolI/argdigest/commit/aa54110c9f4dd4c512d23bf2da5debd08a3521ff).

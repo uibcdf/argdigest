@@ -131,8 +131,8 @@ These run throughout all stages:
 
 ## Immediate Next Actions
 
-1. Follow the [current checkpoint](notes_dev.md#current-checkpoint) for
-   stabilization work after the verified 0.17.1 release.
+1. Follow the [maintenance checkpoint](README.md) for the 0.18.0 source
+   tag, pending Conda qualification and guide review.
 2. Update the [collective evidence](collective_evidence_pack.md) as downstream
    owners receive the fixes and validate their applications.
 3. Review the [1.0.0 exit criteria](1.0.0_checklist.md) against the intended

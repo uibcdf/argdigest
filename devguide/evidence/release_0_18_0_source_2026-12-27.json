@@ -1,0 +1,84 @@
+{
+  "version": "0.18.0",
+  "observed_on": "2026-12-27",
+  "issue": "https://git.uibcdf.org/MolI/argdigest/issues/42",
+  "source": {
+    "tag": "0.18.0",
+    "tag_object": "e7999bdd8148a9d07448b82c29667c0b5d281f26",
+    "commit": "35b40ab21eac2a214711399fae8528d2b9cc6bfc",
+    "tree": "14c72dfc25811f6d7f14f03ed044ae13578632ba",
+    "approval": "https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19850",
+    "archive_check": "https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19862",
+    "forgejo_tar_gz": {
+      "files_compared": 421,
+      "observed_bytes": 694407,
+      "observed_sha256": "0ae3327f7b60d24e876bb0d0a5a99b90b46056acc313766c97de467493028f5e"
+    }
+  },
+  "local_validation": {
+    "platform": "linux-64",
+    "python": "3.14.10",
+    "source_suite": {
+      "report": "evidence/source.xml",
+      "sha256": "c5c9724cad869b7dfed4fc30a9bf53421a62ccfb7c0c169c8ffdabcc8de32450",
+      "passed": 578,
+      "skipped": 0,
+      "nested_signal_cases": 28
+    },
+    "installed_scientific_suite": {
+      "report": "evidence/final-installed.xml",
+      "sha256": "9865023d1403569855b1dce153633d1ff5b2d8eb0518322964842727455c5293",
+      "passed": 578,
+      "skipped": 0,
+      "nested_signal_cases": 28
+    },
+    "matching_test_ids": true,
+    "wheel": {
+      "name": "argdigest-0.18.0-py3-none-any.whl",
+      "bytes": 62989,
+      "sha256": "fcc240c2d377d6a904af1a5e3387a338ca0363cf72ae8d7c64c226b0e6692824",
+      "published": false
+    },
+    "scientific": {
+      "smonitor": "0.22.1",
+      "depdigest": "0.15.1",
+      "pyunitwizard": "0.27.0"
+    },
+    "core": {
+      "smonitor": "0.16.0",
+      "depdigest": "0.12.0",
+      "numpy_present": false,
+      "probe": "passed"
+    },
+    "successful_calls_with_empty_stdout_and_stderr": 8240
+  },
+  "conda": {
+    "last_verified_public": "0.17.1",
+    "route": "staged",
+    "target_build": 0,
+    "target_subdir": "noarch",
+    "state": "pending",
+    "pending_cells": {
+      "source": 12,
+      "scientific": 12,
+      "core": 12
+    }
+  },
+  "private_attachments": [
+    {
+      "record": "https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19800",
+      "name": "argdigest-0.18.0-35b40ab-local-validation.zip",
+      "sha256": "f2d64f67cd1d128fddb638e24b210433ff1946dfff29187f8a0d671941288a2d"
+    },
+    {
+      "record": "https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-19279",
+      "name": "argdigest-0.17.2-a088543-superseded-rehearsal.zip",
+      "sha256": "86920b1d56b7b6aecf9241397c09d3be76deb1b4d7c3030f099f91b11361d67b"
+    },
+    {
+      "record": "https://git.uibcdf.org/MolI/argdigest/issues/42",
+      "name": "argdigest-revision-7704029.zip",
+      "sha256": "d761c1ce584c0195f70fea209b120c267b271c24923cdd5303437cf964113634"
+    }
+  ]
+}

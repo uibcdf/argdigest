@@ -39,7 +39,9 @@ matrix or qualify a future ArgDigest candidate before its twelve installed cells
 execute. SMonitor >=0.22.1 is the capability floor for retaining an eligible outer
 ERROR observation when ArgDigest's inner DEBUG is filtered or silenced.
 
-The 0.18.0 candidate retains that full profile. Its NumPy-free core uses
+The 0.18.0 source and a local wheel passed on Linux x86_64 with Python
+3.14.10. The staged Conda matrices are pending. The local scientific
+installation used the full profile above. Its NumPy-free counterpart used
 SMonitor 0.16.0 and DepDigest 0.12.0. The one-time missing-Beartype console
 notice depends on SMonitor's `user_console_once` capability. SMonitor 0.22.1
 and 0.23.0 can show one notice per affected decoration. The console test

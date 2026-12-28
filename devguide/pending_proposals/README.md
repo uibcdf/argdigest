@@ -5,9 +5,9 @@ Open ArgDigest proposals with issue-backed reports. See
 
 <!-- generated: devguide_index -->
 
-### Active (1)
+### Partial (1)
 
-- [`release_0_18_0.md`](release_0_18_0.md) — [Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42) — Prepare and qualify the 0.18.0 release for every supported platform. *(active, inspected)*
+- [`release_0_18_0.md`](release_0_18_0.md) — [Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42) — Finish staged Conda qualification for the 0.18.0 source tag. *(partial, measured)*
 
 ### Open (1)
 

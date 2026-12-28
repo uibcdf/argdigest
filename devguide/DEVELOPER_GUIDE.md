@@ -161,7 +161,7 @@ assert register_feature({"feature_id": "A", "shape_type": "cube"}) == "A"
 
 ## 9. Current Focus
 
-Use the [current development checkpoint](notes_dev.md#current-checkpoint) for
+Use the [current development checkpoint](README.md) for
 priorities, validation evidence, and the handoff for each open item. The
 [1.0.0 checklist](1.0.0_checklist.md) defines the stabilization and collective
 receiving gates.

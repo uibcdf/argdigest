@@ -2,9 +2,11 @@
 
 ## Current checkpoint
 
-The [0.18.0 release record](pending_proposals/release_0_18_0.md) tracks
-preparation and outstanding qualification. Public claims still refer to
-0.17.1. The candidate keeps the staged noarch route.
+Start with the [maintenance checkpoint](README.md) for current work,
+verification commands and owners. The [0.18.0 release record](pending_proposals/release_0_18_0.md)
+separates the completed source tag from pending Conda qualification.
+
+## Stabilization leading to 0.18.0
 
 On 2026-12-27, the [stabilization review](collective_evidence_pack.md)
 verified the maintenance changes through `aa54110` on Linux and Python
@@ -151,12 +153,11 @@ structured warning events for each caller. The MolSysViewer maintainer's
 independent JupyterLab check records both rendered canvases.
 [MolSysViewer receiving evidence](https://git.uibcdf.org/MolI/molsysviewer/issues/349)
 
-### Maintenance and resumption
+### Dependency and reporting changes
 
-The [DepDigest minimum](solved_bugs/depdigest_hint_floor.md) is now 0.12.0
-in development. Check pinned environments before adopting this change.
-The public release remains 0.17.1. Recheck the release matrix and collective
-acceptance before tagging. As of 2026-12-27 the
+The [DepDigest minimum](solved_bugs/depdigest_hint_floor.md) is 0.12.0
+in the 0.18.0 source. Check pinned environments before adopting this change.
+As of 2026-12-27 the
 [reporting protocol](reporting_protocol.md) and index support
 Forgejo issue URLs alongside historical GitHub identifiers.
 
