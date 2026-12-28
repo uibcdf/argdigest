@@ -30,6 +30,41 @@ This document is the cross-repo handoff artifact for collective validation with:
 3. Keep only reproducible, in-repo references.
 4. Do not mark collective closure from local-only evidence.
 
+## Current local checkpoint · 2026-12-27
+
+Last release 0.17.1. Comparison baseline
+[`7704029`](https://git.uibcdf.org/MolI/argdigest/commit/7704029e03c4fd4ac46c22164f6b6ea6f35b0314).
+Runtime under review
+[`aa54110`](https://git.uibcdf.org/MolI/argdigest/commit/aa54110c9f4dd4c512d23bf2da5debd08a3521ff).
+
+Local validation ran serially on Ixtlilton, Linux, Python 3.14.10 in
+`MolI_dev@3.14`, with Beartype 0.23.1 and Pytest Receptor 1.2.2.
+The final test run used isolated source snapshots of SMonitor `6ff940c`,
+DepDigest `4536f5b` and PyUnitWizard `e26492d`.
+
+- `python -m pytest --receptor=llm tests/ devtools/tests/receive_smonitor_nested_signals.py`
+  passed 578 tests including 28 SMonitor receiving checks. Three existing
+  missing-digester warnings concern `syntax`, `items` and `suffix`.
+- [Performance and reliability](completed_proposals/validated_call_overhead.md)
+  covers CPU time, a real MolSysMT checkout and deterministic regression guards.
+- All 17 dependency routes passed preflight. A local wheel
+  `0.17.1+30.gaa54110` (SHA-256
+  `6e16efe57077485a0d9d3b1fc43fd3ebde78961eca52b558ce751575d292cc9c`)
+  passed `devtools/conda-build/core_runtime_probe.py` and
+  `python -I -m argdigest.cli health-check` outside the checkout. Both
+  isolated environments omitted NumPy and used SMonitor 0.16.0, with
+  DepDigest 0.12.0 and 0.15.2 respectively. The installed command returned
+  status 1 for an absent audit module.
+- Ruff, the reporting index, the frozen policy and the separate current
+  instruction audit passed. Sphinx produced HTML with the three previously
+  observed heading warnings in `docs/index.md`.
+
+The [release gates](1.0.0_checklist.md) require candidate-specific matrix
+results, owner receiving and a collective decision. The following historical
+notes preserve the earlier scope and remaining work at that time.
+
+## Historical checkpoint · 0.9.x
+
 Date: `2026-03-04`
 ArgDigest baseline: `0.9.x` RC consolidation window
 ArgDigest head reference for this pack: `f12d594` (`0.9.2-1-gf12d594`)

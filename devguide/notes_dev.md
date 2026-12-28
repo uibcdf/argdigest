@@ -2,13 +2,23 @@
 
 ## Current checkpoint
 
+On 2026-12-27, the [stabilization review](collective_evidence_pack.md)
+verified the maintenance changes through `aa54110` on Linux and Python
+3.14.10. Forgejo #31–39 cover configuration errors, call shape, aliases,
+CLI behavior, developer examples, the DepDigest minimum and release evidence.
+[Forgejo #41](completed_proposals/validated_call_overhead.md) records
+the timings and quiet-call guards. On two three-atom MolSysMT queries the
+median time dropped by 15% and 20%. The named bypass stayed near 2.4 µs.
+Run the [benchmarks](../devtools/README.md#measure-repeated-calls) when
+changing binding or diagnostics.
+
 On 2026-12-27, [Forgejo #28](solved_bugs/positional_bypass_arguments.md)
 restored Python's original call on positional bypass and
 [Forgejo #29](solved_bugs/delegating_domain_guidance.md) corrected the
 delegating-domain example. These are source changes. MolSysSuite owns
 distribution of the revised guide.
 
-## Maintenance checkpoint
+## Previous maintenance checkpoint
 
 Reviewed on 2026-11-28. Forgejo owns internal development and issue tracking.
 The most recent verified public release in the repository is
@@ -139,8 +149,11 @@ independent JupyterLab check records both rendered canvases.
 
 ### Maintenance and resumption
 
-The DepDigest dependency floor remains a maintenance follow-up. As of
-2026-12-27 the [reporting protocol](reporting_protocol.md) and index support
+The [DepDigest minimum](solved_bugs/depdigest_hint_floor.md) is now 0.12.0
+in development. Check pinned environments before adopting this change.
+The public release remains 0.17.1. Recheck the release matrix and collective
+acceptance before tagging. As of 2026-12-27 the
+[reporting protocol](reporting_protocol.md) and index support
 Forgejo issue URLs alongside historical GitHub identifiers.
 
 The [type-stub generator proposal](pending_proposals/build_stubs_compiler.md)

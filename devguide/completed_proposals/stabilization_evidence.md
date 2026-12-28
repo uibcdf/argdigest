@@ -1,13 +1,13 @@
 ---
 summary: Refresh 1.0 readiness evidence and record outstanding collective verification.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/39
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 verification: inspected
 area: [release, documentation]
 guard:
-normative:
+normative: devguide/1.0.0_checklist.md
 blocked_by: []
 supersedes: []
 ---
@@ -32,3 +32,11 @@ Local green tests cannot qualify a future release. Keep performance, quiet opera
 ## Acceptance criteria
 
 Record at-source validation and outstanding release gates, retain historical evidence and leave release and collective decisions with their owners.
+
+## Resolution
+
+The checklist now separates source implementation checks from the pending
+release matrix and explicit owner decision. The evidence pack links the
+exact tested runtime, Linux wheel checks and repeatable timings. The
+migration draft starts at 0.17.1 and retains the historical notes.
+The checklist is the normative record for future release decisions.
