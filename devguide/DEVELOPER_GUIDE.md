@@ -220,6 +220,9 @@ Decoration resolves each signature and the position of its bypass flag.
 Passing literal `True` by name or position avoids binding a second time.
 With no active processing, Python binds valid calls directly. Unknown
 keywords on closed signatures still reach contract enforcement during
-normal operation. Keep rule discovery in explicit audits and avoid per-call
-logging or repeated signature inspection. See the
+normal operation. With validation enabled, ordinary signatures reuse
+their parameter order and defaults. Each call gets a fresh mapping.
+Keep rule discovery in explicit audits and avoid per-call logging or
+repeated signature inspection. See the
+[timing commands](../devtools/README.md#measure-repeated-calls) and the
 [decorator design](../docs/content/developer/decorator_design.md).

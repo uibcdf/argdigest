@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import inspect
 import json
 import subprocess
 import sys
@@ -86,6 +87,28 @@ def test_quiet_fast_paths_avoid_binding(monkeypatch, capsys):
         warnings.simplefilter("error")
         assert plain(1) == plain(value=1) == 1
         assert process(" x ", True) == process(" x ", skip_digestion=True) == " x "
+    assert capsys.readouterr() == ("", "")
+
+
+def test_validated_calls_reuse_signature_without_sharing_values(monkeypatch, capsys):
+    @arg_digest.map(argument_digestion=False, name={"kind": "std", "rules": ["strip"]})
+    def read(name, scale=1, **options):
+        return name, scale, tuple(options.items())
+
+    signature = read.digestion_plan.signature
+    original = inspect.Signature.bind_partial
+
+    def check_binding(self, *args, **kwargs):
+        if self is signature:
+            raise AssertionError("walked the decorated signature again")
+        return original(self, *args, **kwargs)
+
+    monkeypatch.setattr(inspect.Signature, "bind_partial", check_binding)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert read(" a ", 2, z=3, options=4) == ("a", 2, (("z", 3), ("options", 4)))
+        assert read(name=" b ") == ("b", 1, ())
+        assert read(" c ", other=5, scale=6) == ("c", 6, (("other", 5),))
     assert capsys.readouterr() == ("", "")
 
 

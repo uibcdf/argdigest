@@ -2,6 +2,29 @@
 
 This folder provides conda environment definitions and a conda-build recipe.
 
+## Measure repeated calls
+
+Run each command in a fresh interpreter. The second command needs a compatible
+MolSysMT development installation. Neither command runs on library import.
+
+```bash
+python -m devtools.benchmark_calls
+python -m devtools.benchmark_calls --molsysmt
+```
+
+The output identifies the imports, then prints the expression, median CPU
+microseconds per call and seven individual samples. Each sample contains
+2,400 calls after a 100-call warmup (220 and 10 for MolSysMT). The client
+probe uses a three-atom native system and checks both results before timing.
+The timer covers the whole call on the calling thread, including SMonitor.
+
+For a comparison, run the same script by absolute path with each checkout
+first on `PYTHONPATH`. Confirm the printed import paths. Use the same
+interpreter, providers, CPU and diagnostic settings. Alternate checkout
+order and compare medians across the samples. Timing is machine-dependent.
+The deterministic guards in `tests/test_block_d_performance_reliability.py`
+check quiet success and signature reuse independently of timing.
+
 ## Explicit SMonitor nested-signal receiving
 
 ArgDigest #49 owns reception of SMonitor #59/#61, publicly corrected in 0.22.1.

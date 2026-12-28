@@ -1,7 +1,55 @@
 from __future__ import annotations
 
 import inspect
+from dataclasses import dataclass
 from typing import Any, Callable
+
+
+@dataclass(frozen=True, slots=True)
+class BindingTemplate:
+    """Signature order and defaults for ordinary parameters with optional **kwargs."""
+
+    names: tuple[str, ...]
+    required: int
+    defaults: dict[str, Any]
+
+    @classmethod
+    def prepare(cls, sig: inspect.Signature) -> BindingTemplate | None:
+        if type(sig) is not inspect.Signature:
+            return None
+        defaults = {}
+        required = 0
+        for param in sig.parameters.values():
+            if param.kind is param.VAR_KEYWORD:
+                continue
+            if param.kind is not param.POSITIONAL_OR_KEYWORD:
+                return None
+            defaults[param.name] = param.default
+            if param.default is param.empty:
+                required += 1
+        return cls(tuple(defaults), required, defaults)
+
+    def bind(
+        self, args: tuple[Any, ...], kwargs: dict[str, Any], supplied: set[str]
+    ) -> dict[str, Any] | None:
+        # Leave errors and partially supplied signatures to inspect. A later
+        # standardizer or alias may still provide an absent required argument.
+        count = len(args)
+        if count > len(self.names):
+            return None
+        positional = self.names[:count]
+        if kwargs and count and not kwargs.keys().isdisjoint(positional):
+            return None
+        if count < self.required:
+            for name in self.names[count : self.required]:
+                if name not in kwargs:
+                    return None
+        bound = self.defaults.copy()
+        for name, value in zip(positional, args):
+            bound[name] = value
+        bound.update(kwargs)
+        supplied.update(positional, kwargs)
+        return bound
 
 
 def bind_arguments(
@@ -50,6 +98,7 @@ def bind_call(
     var_keyword_name: str | None,
     extras_out: dict[str, Any] | None,
     supplied_out: set[str] | None,
+    template: BindingTemplate | None = None,
 ) -> dict[str, Any]:
     """Keep caller keywords in their own mapping, separate from binding options."""
     if not var_keyword_name and kwargs:
@@ -60,6 +109,11 @@ def bind_call(
                     (k, v) for k, v in kwargs.items() if k not in parameters
                 )
             kwargs = {k: v for k, v in kwargs.items() if k in parameters}
+
+    if template is not None and supplied_out is not None:
+        prepared = template.bind(args, kwargs, supplied_out)
+        if prepared is not None:
+            return prepared
 
     bound = sig.bind_partial(*args, **kwargs)
     # Recorded before defaults are applied: afterwards the two are indistinguishable.

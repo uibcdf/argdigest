@@ -32,7 +32,7 @@ from .function_loader import load_domains, load_function_contracts, load_normali
 from .logger import get_logger
 from .normalization import NormalizationRegistry, apply_normalization
 from .registry import Registry
-from .utils import bind_call, build_call
+from .utils import BindingTemplate, bind_call, build_call
 
 _UNSET = object()
 logger = get_logger()
@@ -516,13 +516,14 @@ def arg_digest(
             or effective_puw_context
             or plan.profiling
         )
+        binding = None if plain_signature else BindingTemplate.prepare(signature)
         signal_options = {"capture_policy": policy} if policy is not None else {}
 
         @wraps(fn)
         @signal(tags=["digestion"], exception_level="DEBUG", **signal_options)
         def wrapper(*args: Any, **kwargs: Any):
             # Only the literal boolean True may bypass the flag's own digester.
-            if (keyword_skip and kwargs.get(plan.skip_param) is True) or (
+            if (keyword_skip and kwargs.get(eff_skip_param) is True) or (
                 skip_index is not None
                 and len(args) > skip_index
                 and args[skip_index] is True
@@ -535,7 +536,7 @@ def arg_digest(
             ):
                 return fn_to_wrap(*args, **kwargs)
 
-            logger.debug(f"Digesting arguments for {fn.__name__}")
+            logger.debug("Digesting arguments for %s", fn.__name__)
             if plan.profiling:
                 wrapper.audit_log = []
 
@@ -558,7 +559,13 @@ def arg_digest(
                         if name in positional_names:
                             extras[name] = keywords.pop(name)
                 bound = bind_call(
-                    signature, args, keywords, var_keyword_name, extras, supplied
+                    signature,
+                    args,
+                    keywords,
+                    var_keyword_name,
+                    extras,
+                    supplied,
+                    binding,
                 )
                 if bound.get(plan.skip_param, False) is True:
                     # The flag can also default to True in a consumer signature.

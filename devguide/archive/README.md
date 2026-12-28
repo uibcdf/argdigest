@@ -5,7 +5,7 @@ their established locations so existing references remain valid.
 
 <!-- generated: devguide_index -->
 
-### Resolved (47)
+### Resolved (48)
 
 - [`adopt_molsyssuite_policy_v1.md`](../completed_proposals/adopt_molsyssuite_policy_v1.md) — [#4](https://github.com/uibcdf/argdigest/issues/4) — Adopt the shared MolSysSuite policy and Ruff gate. *(resolved, measured)*
 - [`adopt_shared_reporting_lifecycle.md`](../completed_proposals/adopt_shared_reporting_lifecycle.md) — [#6](https://github.com/uibcdf/argdigest/issues/6) — Adopt the shared issue-backed developer-guide lifecycle. *(resolved, inspected)*
@@ -53,6 +53,7 @@ their established locations so existing references remain valid.
 - [`temporary_resource_review.md`](../completed_proposals/temporary_resource_review.md) — [#33](https://github.com/uibcdf/argdigest/issues/33) — Preserve caller resources and complete ArgDigest's bounded tool closeout. *(resolved, reproduced)*
 - [`truthy_skip_digestion_bypasses_validation.md`](../solved_bugs/truthy_skip_digestion_bypasses_validation.md) — [#17](https://github.com/uibcdf/argdigest/issues/17) — A truthy non-boolean skip_digestion bypasses validation before its digester runs. *(resolved, reproduced)*
 - [`typeerror_compatible_call_shapes.md`](../completed_proposals/typeerror_compatible_call_shapes.md) — [#48](https://github.com/uibcdf/argdigest/issues/48) — Retain Python TypeError catches for unknown and missing argument refusals. *(resolved, reproduced)*
+- [`validated_call_overhead.md`](../completed_proposals/validated_call_overhead.md) — [Forgejo #41](https://git.uibcdf.org/MolI/argdigest/issues/41) — Reduce repeated binding work for validated calls in client libraries. *(resolved, measured)*
 - [`warnings_inside_decorated_functions_point_to_wrapper.md`](../solved_bugs/warnings_inside_decorated_functions_point_to_wrapper.md) — [#16](https://github.com/uibcdf/argdigest/issues/16) — Warnings inside decorated functions point to the ArgDigest wrapper. *(resolved, inspected)*
 
 ### Withdrawn (2)
