@@ -5,20 +5,23 @@ their established locations so existing references remain valid.
 
 <!-- generated: devguide_index -->
 
-### Resolved (43)
+### Resolved (46)
 
 - [`adopt_molsyssuite_policy_v1.md`](../completed_proposals/adopt_molsyssuite_policy_v1.md) — [#4](https://github.com/uibcdf/argdigest/issues/4) — Adopt the shared MolSysSuite policy and Ruff gate. *(resolved, measured)*
 - [`adopt_shared_reporting_lifecycle.md`](../completed_proposals/adopt_shared_reporting_lifecycle.md) — [#6](https://github.com/uibcdf/argdigest/issues/6) — Adopt the shared issue-backed developer-guide lifecycle. *(resolved, inspected)*
 - [`ambiguous_consumer_digester_diagnostic.md`](../solved_bugs/ambiguous_consumer_digester_diagnostic.md) — [#50](https://github.com/uibcdf/argdigest/issues/50) — Attribute ambiguous digester signatures to their consumer registration. *(resolved, reproduced)*
 - [`argument_digestion_retains_arguments_in_recursive_closure_cycles.md`](../solved_bugs/argument_digestion_retains_arguments_in_recursive_closure_cycles.md) — [#3](https://github.com/uibcdf/argdigest/issues/3) — Argument digestion retains arguments in recursive closure cycles. *(resolved, reproduced)*
+- [`audit_named_rules.md`](../completed_proposals/audit_named_rules.md) — [Forgejo #36](https://git.uibcdf.org/MolI/argdigest/issues/36) — Report unregistered pipeline rule names during explicit CLI audits. *(resolved, reproduced)*
 - [`binding_option_names.md`](../solved_bugs/binding_option_names.md) — [Forgejo #34](https://git.uibcdf.org/MolI/argdigest/issues/34) — Separate caller keywords from the internal argument binding options. *(resolved, reproduced)*
 - [`classmethod_receiver_is_digested.md`](../solved_bugs/classmethod_receiver_is_digested.md) — [#19](https://github.com/uibcdf/argdigest/issues/19) — A decorated classmethod treated its implicit cls receiver as an undigested argument. *(resolved, reproduced)*
+- [`cli_failure_status.md`](../solved_bugs/cli_failure_status.md) — [Forgejo #35](https://git.uibcdf.org/MolI/argdigest/issues/35) — Return a failing CLI exit code for failed audit and health checks. *(resolved, reproduced)*
 - [`complete_distribution_adoption.md`](../completed_proposals/complete_distribution_adoption.md) — [#28](https://github.com/uibcdf/argdigest/issues/28) — Complete the distribution contract review and preserve required provider floors in runtime environments. *(resolved, reproduced)*
 - [`conda_provider_v2_3_review.md`](../completed_proposals/conda_provider_v2_3_review.md) — [#45](https://github.com/uibcdf/argdigest/issues/45) — Adopt reviewed shared v2.3.0 publish and promotion callers. *(resolved, inspected)*
 - [`configuration_import_errors.md`](../solved_bugs/configuration_import_errors.md) — [Forgejo #31](https://git.uibcdf.org/MolI/argdigest/issues/31) — Propagate import failures inside ArgDigest configuration modules. *(resolved, reproduced)*
 - [`contract_refusal_hides_cause_and_allowed_arguments.md`](../solved_bugs/contract_refusal_hides_cause_and_allowed_arguments.md) — [#14](https://github.com/uibcdf/argdigest/issues/14) — A function-contract refusal hid a reserved-token error and the arguments accepted for the call. *(resolved, reproduced)*
 - [`declared_contract_owner.md`](../completed_proposals/declared_contract_owner.md) — [#37](https://github.com/uibcdf/argdigest/issues/37) — Allow an explicit contract lookup owner independently of runtime method display. *(resolved, reproduced)*
 - [`delegating_domain_guidance.md`](../solved_bugs/delegating_domain_guidance.md) — [Forgejo #29](https://git.uibcdf.org/MolI/argdigest/issues/29) — The integration guide contradicts its example of a domain selected by a call argument. *(resolved, inspected)*
+- [`developer_guide_examples.md`](../solved_bugs/developer_guide_examples.md) — [Forgejo #37](https://git.uibcdf.org/MolI/argdigest/issues/37) — Make the developer guide examples apply their decorators and align diagnostic codes. *(resolved, reproduced)*
 - [`eager_digester_identity_lookup.md`](../solved_bugs/eager_digester_identity_lookup.md) — [#53](https://github.com/uibcdf/argdigest/issues/53) — Keep diagnostic label lookup off valid digester metadata paths. *(resolved, reproduced)*
 - [`expand_python_support_to_3_14.md`](../completed_proposals/expand_python_support_to_3_14.md) — [#13](https://github.com/uibcdf/argdigest/issues/13) — Release ArgDigest with independently verified Python 3.14 support. *(resolved, measured)*
 - [`explicit_argument_digestion.md`](../completed_proposals/explicit_argument_digestion.md) — [#30](https://github.com/uibcdf/argdigest/issues/30) — Select argument digestion independently of configuration and pipelines. *(resolved, measured)*

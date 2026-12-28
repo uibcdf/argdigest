@@ -21,18 +21,22 @@ If both layers are configured, argument digestion runs first, then pipelines run
 
 ### 2.2 Explicit mapping
 
-Use `arg_digest.map` for per-argument pipeline rules:
+Use `@arg_digest.map` to give each argument its own pipeline.
 
 ```python
 from argdigest import arg_digest
 
-arg_digest.map(
-    feature={"kind": "feature", "rules": ["feature.base", "feature.shape"]},
-    parent={"kind": "feature", "rules": ["feature.base"]},
+
+@arg_digest.map(
+    argument_digestion=False,
+    feature={"kind": "std", "rules": ["strip", "upper"]},
+    parent={"kind": "std", "rules": ["strip"]},
 )
+def link(feature, parent):
+    return feature, parent
 
 
-def link(feature, parent): ...
+assert link("  id  ", " parent ") == ("ID", "parent")
 ```
 
 ### 2.3 Configuration resolution
@@ -81,12 +85,18 @@ argdigest agent init --module my_lib
 argdigest agent update --module my_lib
 ```
 
+`audit` inspects the functions exposed by the imported module. It reports
+unregistered rule names with the function, argument and pipeline kind.
+Import any registration modules before auditing the API. Audit never
+executes the rules. Failed imports, missing named rules, failed health
+checks and failed agent file generation return a nonzero exit status.
+
 ## 5. QA Checklist (Before Release)
 
 1. Tests:
 
 ```bash
-pytest
+python -m pytest --receptor=llm
 ```
 
 2. Lint:
@@ -138,14 +148,15 @@ class Feature(BaseModel):
     shape_type: str
 
 
-arg_digest.map(
+@arg_digest.map(
     feature={"kind": "feature", "rules": [Feature]},
-    type_check=True,
+    argument_digestion=False,
 )
-
-
 def register_feature(feature: Feature):
     return feature.feature_id
+
+
+assert register_feature({"feature_id": "A", "shape_type": "cube"}) == "A"
 ```
 
 ## 9. Current Focus
@@ -196,10 +207,19 @@ that a quantity is canonical. Canonicality belongs to PyUnitWizard; trusted dele
 of an already digested complete argument set belongs to `skip_digestion=True` at the
 host call boundary.
 
-### Automatic Observability
-The `@arg_digest` decorator now automatically reports failures to `smonitor` with code `MSM-DBG-PROBE-001` at `DEBUG` level. It also captures the original exception as the `cause`, providing deep traceability without manual boilerplate in the host library.
+### Automatic observability
 
-### ⚡ Performance Architecture (May 2026 Updates)
-To achieve near-zero decorator overhead in high-frequency internal loops and visualization loading, two major performance upgrades have been introduced:
-- **O(1) skip_digestion Fast-Path**: If `skip_digestion=True` is provided as a keyword argument (which occurs thousands of times when importing or rendering viewer models), `@arg_digest` intercepts it at the very entry of the decorator wrapper (`kwargs.get(plan.skip_param, False)`). If true, it returns `fn_to_wrap(*args, **kwargs)` immediately, bypassing argument binding and signature parsing completely with zero latency.
-- **Static Signature Caching**: Function signatures (`inspect.Signature`) are pre-calculated and cached once inside the `DigestionPlan` dataclass during module import / decorator setup time. Re-using this cached signature inside `bind_arguments` removes redundant `inspect.signature` overhead on active validation runs.
+Digester and pipeline failures emit the SMonitor debug events
+`ARG-DBG-DIGEST-001` and `ARG-DBG-PIPELINE-001` respectively. ArgDigest
+re-raises the original error. The capture policy controls whether diagnostic
+details include its message. Successful calls need no console output.
+
+### Cost of repeated calls
+
+Decoration resolves each signature and the position of its bypass flag.
+Passing literal `True` by name or position avoids binding a second time.
+With no active processing, Python binds valid calls directly. Unknown
+keywords on closed signatures still reach contract enforcement during
+normal operation. Keep rule discovery in explicit audits and avoid per-call
+logging or repeated signature inspection. See the
+[decorator design](../docs/content/developer/decorator_design.md).

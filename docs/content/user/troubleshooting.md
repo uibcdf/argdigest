@@ -11,7 +11,17 @@ argdigest health-check
 ```
 
 This validates core integration points for SMonitor, DepDigest, diagnostics
-codes/hints, and profile-level message behavior.
+codes/hints, and profile-level message behavior. A failed check returns a
+nonzero exit code.
+
+## A pipeline rule seems to have no effect
+
+Run `argdigest audit mylib.api` with the module that exposes the decorated
+functions. Import the library's pipeline registrations in that module first.
+The audit names any unregistered string rule, its kind and the affected
+argument. It returns a nonzero exit code for missing rules or a failed
+import. Callable rules and model classes require no registry entry.
+The audit runs only on request. Normal calls keep their existing behavior.
 
 ## Decorator runs but digesters are never called
 

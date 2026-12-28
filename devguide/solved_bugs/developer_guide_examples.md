@@ -1,14 +1,14 @@
 ---
 summary: Make the developer guide examples apply their decorators and align diagnostic codes.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/37
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: low
 verification: reproduced
 area: [documentation]
-guard:
-normative:
+guard: tests/test_api_reference_contract.py::test_developer_guide_validates_the_feature_dictionary
+normative: devguide/DEVELOPER_GUIDE.md
 blocked_by: []
 supersedes: []
 ---
@@ -33,3 +33,10 @@ Users copying the guide get no validation. A stale diagnostic code can hide the 
 ## Acceptance criteria
 
 Exercise the examples, align codes with the catalog and document quiet fast paths accurately.
+
+## Resolution
+
+Both examples now apply their decorators. The model test exercises a dictionary
+and an invalid input. The adjacent mapping test checks the two independently
+transformed strings. Both failed before the correction. The guide also names
+the catalog events and explains how to keep repeated calls quiet.

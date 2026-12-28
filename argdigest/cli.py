@@ -3,23 +3,24 @@ import importlib
 import inspect
 
 from .core.health import run_health_check
+from .core.registry import Registry
 from .diagnostics import configure_diagnostics
 
 
-def audit_module(module_name: str):
-    """
-    Imports a module and prints the digestion plan for all decorated functions.
-    """
+def audit_module(module_name: str) -> int:
+    """Inspect loaded plans and their named rules without running client code paths."""
     try:
         module = importlib.import_module(module_name)
     except ImportError as e:
         print(f"Error: Could not import module '{module_name}': {e}")
-        return
+        return 1
 
     print(f"\nAudit Report for module: {module_name}")
     print("=" * (22 + len(module_name)))
 
     found = False
+    status = 0
+    registered = {}
     for name, obj in inspect.getmembers(module):
         if hasattr(obj, "digestion_plan"):
             found = True
@@ -40,14 +41,26 @@ def audit_module(module_name: str):
                 print("  Pipeline Targets:")
                 for arg, cfg in plan.pipeline_targets.items():
                     kind = cfg.get("kind")
-                    rules = cfg.get("rules", [])
+                    rules = cfg.get("rules") or []
                     print(f"    - {arg}: kind='{kind}', rules={rules}")
+                    for rule in rules:
+                        if not isinstance(rule, str):
+                            continue
+                        if kind not in registered:
+                            registered[kind] = Registry.get_pipelines(kind)
+                        if rule not in registered[kind]:
+                            print(
+                                f"      Unregistered rule {rule!r} for {name}.{arg} "
+                                f"(kind={kind!r})"
+                            )
+                            status = 1
 
     if not found:
         print("\nNo functions with @arg_digest found in this module.")
+    return status
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(prog="argdigest", description="ArgDigest CLI Tool")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
@@ -67,7 +80,7 @@ def main():
         "agent", help="AI Agent documentation management"
     )
     agent_subparsers = agent_parser.add_subparsers(
-        dest="agent_command", help="Agent sub-commands"
+        dest="agent_command", help="Agent sub-commands", required=True
     )
 
     agent_init = agent_subparsers.add_parser(
@@ -92,7 +105,7 @@ def main():
     configure_diagnostics()
 
     if args.command == "audit":
-        audit_module(args.module)
+        return audit_module(args.module)
     elif args.command == "health-check":
         report = run_health_check()
         print("ArgDigest ecosystem health check")
@@ -100,6 +113,7 @@ def main():
         for name, info in report.items():
             mark = "PASS" if info.get("ok") else "FAIL"
             print(f"- {name}: {mark} ({info.get('detail', '')})")
+        return 0 if all(info.get("ok") for info in report.values()) else 1
     elif args.command == "agent":
         from .core.agent_docs import generate_agent_docs
 
@@ -109,9 +123,11 @@ def main():
             print(f"✅ {action} agent instructions at: {path}")
         except Exception as e:
             print(f"❌ Error: {e}")
+            return 1
     else:
         parser.print_help()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,12 +1,12 @@
 ---
 summary: Report unregistered pipeline rule names during explicit CLI audits.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/36
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 verification: reproduced
 area: [cli, pipelines]
-guard:
+guard: tests/test_cli_additional.py::test_explicit_audit_reports_unknown_rules_without_running_them
 normative:
 blocked_by: []
 supersedes: []
@@ -32,3 +32,9 @@ Developers need to catch invalid declarations before deploying a client without 
 ## Acceptance criteria
 
 Check registrations in `argdigest audit`, report function, argument and rule, and signal failure. Preserve callable and model rules and existing runtime behavior.
+
+## Resolution
+
+Only the audit command looks up registered names. It takes one snapshot per
+kind and reports the function, argument and unknown rule. The guard verifies
+the status for a typo and ensures callable rules and models are never run.

@@ -1,13 +1,13 @@
 ---
 summary: Return a failing CLI exit code for failed audit and health checks.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/35
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: medium
 verification: reproduced
 area: [cli]
-guard:
+guard: tests/test_cli_additional.py::test_cli_process_exit_status
 normative:
 blocked_by: []
 supersedes: []
@@ -33,3 +33,10 @@ Automated checks cannot reliably act on the outcome. Human-readable messages sho
 ## Acceptance criteria
 
 Cover real process exit codes for failed and successful commands, including agent generation errors. Preserve normal quiet application imports.
+
+## Resolution
+
+The module and installed CLI now use the status returned by main. The guard
+checks successful audit, import failure and agent generation failure in child
+processes. A separate injected health failure checks the printed report and
+exit status without making an optional provider mandatory.
