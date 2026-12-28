@@ -1,12 +1,18 @@
 # Configuration
 
-ArgDigest supports three configuration levels. Use them in this precedence order
+ArgDigest supports four configuration levels. Use them in this precedence order
 (highest first):
 
 1. Explicit decorator arguments (`digestion_source`, `digestion_style`, `strictness`, etc.).
 2. Explicit configuration module (`config="mylib._argdigest"`).
 3. Environment module (`ARGDIGEST_CONFIG="mylib._argdigest"`).
 4. Auto-discovered module (`<root_package>._argdigest`) when no explicit config is provided.
+
+An explicit `config="mylib._argdigest"` must be importable. During discovery,
+an absent environment target lets ArgDigest try the package configuration,
+and an absent package configuration leaves the global defaults in effect.
+If an existing configuration fails to import a dependency, decoration fails
+with the original error so the function cannot run without its contract.
 
 ## Recommended `_argdigest.py` template
 

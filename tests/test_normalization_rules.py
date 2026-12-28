@@ -18,6 +18,7 @@ from argdigest import (
     AliasTable,
     ArgumentConsistencyError,
     UnknownArgumentError,
+    arg_digest,
     describe_normalization,
 )
 from argdigest.core.normalization import (
@@ -341,3 +342,23 @@ def test_both_names_supplied_is_still_a_collision():
 def test_a_decorated_call_accepts_an_alias_whose_target_has_a_default():
     """End to end, through the decorator that binds and applies the defaults."""
     assert api.get("s", coords=True) == ["coordinates"]
+
+
+@pytest.mark.parametrize("alias_first", [False, True])
+def test_omitted_alias_never_replaces_the_canonical_value(alias_first):
+    def first(coords=None, coordinates="all"):
+        return coordinates
+
+    def last(coordinates="all", coords=None):
+        return coordinates
+
+    read = arg_digest(
+        normalization_source="tests.mock_axis_one._private.digestion.normalization",
+        argument_digestion=False,
+    )(first if alias_first else last)
+    assert read(coordinates="one") == "one"
+    assert read() == "all"
+    assert read(coords="two") == "two"
+    assert read(coords=None) is None
+    with pytest.raises(ArgumentConsistencyError):
+        read(coordinates="one", coords="two")

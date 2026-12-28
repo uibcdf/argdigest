@@ -13,7 +13,7 @@ from .._private.smonitor.emitter import diagnostic_failure, type_check_skipped, 
 from .argument_loader import load_argument_digesters, resolve_standardizer
 from .argument_registry import ArgumentRegistry
 from .caller import resolve_contract_owner
-from .config import DigestConfig, get_env_config_module, resolve_config
+from .config import DigestConfig, discover_config, resolve_config
 from .context import Context
 from .diagnostics import detailed_diagnostics, diagnostic_scope, resolve_capture_policy
 from .errors import (
@@ -314,30 +314,14 @@ def arg_digest(
         if isinstance(fn, staticmethod):
             return staticmethod(deco(fn.__func__))
         # Resolve effective parameters
-        eff_config = config
-        auto_module_config = None
-        env_module_config = None
         if (
-            eff_config is _UNSET
+            config is _UNSET
             and digestion_source is _UNSET
             and digestion_style is _UNSET
         ):
-            module_root = fn.__module__.split(".", 1)[0]
-            auto_module_config = f"{module_root}._argdigest"
-            env_module_config = get_env_config_module()
-            eff_config = env_module_config or auto_module_config
-
-        try:
-            cfg = resolve_config(None if eff_config is _UNSET else eff_config)
-        except (ImportError, ModuleNotFoundError):
-            # If env config is set but unavailable, fall back to auto module config.
-            if env_module_config and auto_module_config:
-                try:
-                    cfg = resolve_config(auto_module_config)
-                except (ImportError, ModuleNotFoundError):
-                    cfg = resolve_config(None)
-            else:
-                cfg = resolve_config(None)
+            cfg = discover_config(fn.__module__.split(".", 1)[0])
+        else:
+            cfg = resolve_config(None if config is _UNSET else config)
 
         selected_policy = (
             cfg.capture_policy if capture_policy is _UNSET else capture_policy

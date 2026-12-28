@@ -142,11 +142,14 @@ def apply_normalization(
 
     tables = registry.for_caller(caller)
     renames: dict[str, str] = {}
+    # Defaults can select a context, but only a caller-supplied alias can rename
+    # a value. Otherwise a later alias default overwrites the canonical argument.
+    candidates = bound if supplied is None else supplied
     for table in tables:
         if not table.matches_context(bound):
             continue
         for source, target in table.aliases.items():
-            if source in bound and source not in renames:
+            if source in candidates and source not in renames:
                 renames[source] = target
     if not renames:
         if supplied_out is not None:

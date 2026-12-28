@@ -1,13 +1,13 @@
 ---
 summary: Keep an omitted alias default from overwriting the canonical value.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/33
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: high
 verification: reproduced
 area: [normalization]
-guard:
+guard: tests/test_normalization_rules.py::test_omitted_alias_never_replaces_the_canonical_value
 normative:
 blocked_by: []
 supersedes: []
@@ -33,3 +33,10 @@ Scientific inputs must depend on caller choices. A parameter inserted by binding
 ## Acceptance criteria
 
 Check both declaration orders, defaults, either spelling and the explicit collision. Keep single-pass renaming and supplied-name tracking.
+
+## Resolution
+
+Only supplied names participate in alias selection. The guard failed on the
+baseline when the omitted alias followed the canonical argument. It verifies
+both parameter orders, explicit None, defaults, either spelling and simultaneous
+arguments. Defaulted context selectors remain available.

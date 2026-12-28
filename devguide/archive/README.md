@@ -5,7 +5,7 @@ their established locations so existing references remain valid.
 
 <!-- generated: devguide_index -->
 
-### Resolved (39)
+### Resolved (41)
 
 - [`adopt_molsyssuite_policy_v1.md`](../completed_proposals/adopt_molsyssuite_policy_v1.md) — [#4](https://github.com/uibcdf/argdigest/issues/4) — Adopt the shared MolSysSuite policy and Ruff gate. *(resolved, measured)*
 - [`adopt_shared_reporting_lifecycle.md`](../completed_proposals/adopt_shared_reporting_lifecycle.md) — [#6](https://github.com/uibcdf/argdigest/issues/6) — Adopt the shared issue-backed developer-guide lifecycle. *(resolved, inspected)*
@@ -14,6 +14,7 @@ their established locations so existing references remain valid.
 - [`classmethod_receiver_is_digested.md`](../solved_bugs/classmethod_receiver_is_digested.md) — [#19](https://github.com/uibcdf/argdigest/issues/19) — A decorated classmethod treated its implicit cls receiver as an undigested argument. *(resolved, reproduced)*
 - [`complete_distribution_adoption.md`](../completed_proposals/complete_distribution_adoption.md) — [#28](https://github.com/uibcdf/argdigest/issues/28) — Complete the distribution contract review and preserve required provider floors in runtime environments. *(resolved, reproduced)*
 - [`conda_provider_v2_3_review.md`](../completed_proposals/conda_provider_v2_3_review.md) — [#45](https://github.com/uibcdf/argdigest/issues/45) — Adopt reviewed shared v2.3.0 publish and promotion callers. *(resolved, inspected)*
+- [`configuration_import_errors.md`](../solved_bugs/configuration_import_errors.md) — [Forgejo #31](https://git.uibcdf.org/MolI/argdigest/issues/31) — Propagate import failures inside ArgDigest configuration modules. *(resolved, reproduced)*
 - [`contract_refusal_hides_cause_and_allowed_arguments.md`](../solved_bugs/contract_refusal_hides_cause_and_allowed_arguments.md) — [#14](https://github.com/uibcdf/argdigest/issues/14) — A function-contract refusal hid a reserved-token error and the arguments accepted for the call. *(resolved, reproduced)*
 - [`declared_contract_owner.md`](../completed_proposals/declared_contract_owner.md) — [#37](https://github.com/uibcdf/argdigest/issues/37) — Allow an explicit contract lookup owner independently of runtime method display. *(resolved, reproduced)*
 - [`delegating_domain_guidance.md`](../solved_bugs/delegating_domain_guidance.md) — [Forgejo #29](https://git.uibcdf.org/MolI/argdigest/issues/29) — The integration guide contradicts its example of a domain selected by a call argument. *(resolved, inspected)*
@@ -26,6 +27,7 @@ their established locations so existing references remain valid.
 - [`method_caller_omits_runtime_class.md`](../solved_bugs/method_caller_omits_runtime_class.md) — [#18](https://github.com/uibcdf/argdigest/issues/18) — Method caller names the module and method but omits the runtime class. *(resolved, reproduced)*
 - [`normalization_loses_supplied_argument_identity.md`](../solved_bugs/normalization_loses_supplied_argument_identity.md) — [#38](https://github.com/uibcdf/argdigest/issues/38) — Preserve canonical supplied names through normalization and function contracts. *(resolved, reproduced)*
 - [`numpy_loaded_by_non_scientific_consumers.md`](../solved_bugs/numpy_loaded_by_non_scientific_consumers.md) — [#15](https://github.com/uibcdf/argdigest/issues/15) — NumPy is loaded by consumers that never use scientific pipelines. *(resolved, reproduced)*
+- [`omitted_alias_default.md`](../solved_bugs/omitted_alias_default.md) — [Forgejo #33](https://git.uibcdf.org/MolI/argdigest/issues/33) — Keep an omitted alias default from overwriting the canonical value. *(resolved, reproduced)*
 - [`optional_typecheck_emits_required_error.md`](../solved_bugs/optional_typecheck_emits_required_error.md) — [#46](https://github.com/uibcdf/argdigest/issues/46) — Classify missing optional Beartype without a required-library error. *(resolved, reproduced)*
 - [`positional_bypass_arguments.md`](../solved_bugs/positional_bypass_arguments.md) — [Forgejo #28](https://git.uibcdf.org/MolI/argdigest/issues/28) — Positional bypass loses unexpected keywords and can overwrite positional-only arguments. *(resolved, reproduced)*
 - [`pr_ci_can_be_skipped_and_direct_push_debt_is_unchecked.md`](../solved_bugs/pr_ci_can_be_skipped_and_direct_push_debt_is_unchecked.md) — [#21](https://github.com/uibcdf/argdigest/issues/21) — PR CI can be skipped and direct-push debt is unchecked *(resolved, inspected)*

@@ -1,13 +1,13 @@
 ---
 summary: Propagate import failures inside ArgDigest configuration modules.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/31
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: high
 verification: reproduced
 area: [configuration, validation]
-guard:
+guard: tests/test_config_precedence_env.py::test_existing_config_import_error_propagates
 normative:
 blocked_by: []
 supersedes: []
@@ -33,3 +33,11 @@ An invalid selection can reach the body and a consumer may process a whole data 
 ## Acceptance criteria
 
 Keep an absent optional configuration quiet. Propagate errors inside existing modules with the original cause and cover explicit, environment and automatic loading.
+
+## Resolution
+
+Discovery now skips only an absent target or its missing parent package.
+Explicit configuration must resolve. Six import-failure cases and the missing
+explicit target failed on the baseline. The guard verifies that both a missing
+dependency and an ordinary ImportError stop declaration on all three routes.
+A separate test preserves fallback from an absent environment target.

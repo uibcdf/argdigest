@@ -74,6 +74,22 @@ def get_env_config_module() -> str | None:
     return value or None
 
 
+def discover_config(module_root: str) -> DigestConfig:
+    """Skip absent discovery targets, preserving import errors inside a config."""
+    for name in (get_env_config_module(), f"{module_root}._argdigest"):
+        if not name:
+            continue
+        try:
+            return _from_module(name)
+        except ModuleNotFoundError as exc:
+            # An absent package in the requested path also makes the target absent.
+            if not exc.name or not (
+                name == exc.name or name.startswith(exc.name + ".")
+            ):
+                raise
+    return get_defaults()
+
+
 @lru_cache(maxsize=128)
 def _from_module(module_path: str) -> DigestConfig:
     module = import_module(module_path)
