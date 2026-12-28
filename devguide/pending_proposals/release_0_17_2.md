@@ -39,6 +39,18 @@ export, build a wheel and run the installed checks from a separate directory.
 Use the approved Ixtlilton turn and isolated prefixes. Keep the public
 provider profile distinct from editable siblings.
 
+### Installed integration coverage
+
+The export of `1c94f78` skipped the collective error-path test solely because
+the three sibling Git checkouts were absent. Reproduce with
+`python -m pytest --receptor=llm tests/e2e/test_collective_error_path.py`
+in an isolated export with the scientific providers available. The revised
+test runs the same assertions against the selected environment, checking
+that the ArgDigest import still resolves to the original file. Only a source
+run can prepend sibling checkouts. The focused test passed with local
+siblings and with the public full-profile provider files in a standalone
+export. Qualify the revised commit, superseding `1c94f78` before packaging.
+
 ## Why
 
 The reduced binding work must preserve actual arguments, diagnostics and

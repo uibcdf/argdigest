@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import sys
 from contextlib import contextmanager
 from pathlib import Path
@@ -9,15 +10,17 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SIBLING_PYW = REPO_ROOT.parent / "pyunitwizard"
-SIBLING_ARG = REPO_ROOT.parent / "argdigest"
 SIBLING_DEP = REPO_ROOT.parent / "depdigest"
 SIBLING_SMON = REPO_ROOT.parent / "smonitor"
 
 
-def _siblings_available() -> bool:
-    return all(
-        path.exists() for path in [SIBLING_PYW, SIBLING_ARG, SIBLING_DEP, SIBLING_SMON]
-    )
+def _sibling_sources(selected: Path) -> list[Path]:
+    # Only a source run may opt into adjacent checkouts. An installed run
+    # must exercise the selected package and its own provider environment.
+    if selected != (REPO_ROOT / "argdigest" / "__init__.py").resolve():
+        return []
+    paths = [SIBLING_PYW, REPO_ROOT, SIBLING_DEP, SIBLING_SMON]
+    return paths if all(path.is_dir() for path in paths) else []
 
 
 @contextmanager
@@ -52,17 +55,17 @@ def _force_fresh_imports(packages: list[str]):
         sys.modules.update(removed)
 
 
-@pytest.mark.skipif(
-    not _siblings_available(),
-    reason="Sibling repos are not available in this environment",
-)
 def test_collective_error_path_emits_contract_signal_and_dependency_hints():
+    selected = Path(importlib.import_module("argdigest").__file__).resolve()
     with (
-        _prepend_paths([SIBLING_PYW, SIBLING_ARG, SIBLING_DEP, SIBLING_SMON]),
+        _prepend_paths(_sibling_sources(selected)),
         _force_fresh_imports(["pyunitwizard", "argdigest", "depdigest", "smonitor"]),
     ):
+        if importlib.util.find_spec("pyunitwizard") is None:
+            pytest.skip("Optional PyUnitWizard is unavailable")
         puw = importlib.import_module("pyunitwizard")
         argdigest = importlib.import_module("argdigest")
+        assert Path(argdigest.__file__).resolve() == selected
         depdigest = importlib.import_module("depdigest")
         smonitor = importlib.import_module("smonitor")
         puw_support = importlib.import_module("argdigest.contrib.pyunitwizard_support")
