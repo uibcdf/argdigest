@@ -1,6 +1,6 @@
 # Conda release routes
 
-## Planned 0.17.2
+## Planned 0.18.0
 
 [Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42) tracks the
 staged noarch build-0 candidate. Keep all 12 source, 12 full installed and

@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-The [0.17.2 release record](pending_proposals/release_0_17_2.md) tracks
+The [0.18.0 release record](pending_proposals/release_0_18_0.md) tracks
 preparation and outstanding qualification. Public claims still refer to
 0.17.1. The candidate keeps the staged noarch route.
 

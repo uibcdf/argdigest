@@ -1,7 +1,10 @@
 # Release notes
 
-## 0.17.2 (in preparation)
+## 0.18.0 (in preparation)
 
+- `argdigest audit` now identifies the function, argument and pipeline kind
+  for each unregistered named rule without running the pipeline. Failed
+  audits and health checks return a nonzero exit status.
 - Preserve positional-only values and variadic arguments when extra keywords
   have the same name. Caller keywords such as `sig` and `fn` remain available.
 - Apply aliases only when supplied. Respect changes to global defaults and
@@ -11,8 +14,6 @@
 - Reuse argument order and defaults for common validated calls. Passing
   literal `True` to the bypass flag forwards the original call by position
   or by name. Successful calls stay quiet.
-- Make `argdigest audit` report unknown named pipeline rules. Failed audits
-  and health checks now return a nonzero exit status.
 - Require DepDigest 0.12.0 or newer for correct optional PyUnitWizard
   installation advice. SMonitor's `user_console_once` support limits the
   missing-Beartype notice to one per user console. Earlier providers can

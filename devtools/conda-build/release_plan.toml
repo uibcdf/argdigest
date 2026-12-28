@@ -1,12 +1,12 @@
 # Reviewed candidate decision. This file alone authorizes no public publication.
 schema = "molsyssuite.conda-plan@1"
-version = "0.17.2"
+version = "0.18.0"
 package = "argdigest"
 build_number = 0
 route = "staged"
 profile = "noarch-python"
-reason = "Qualify argument binding, configuration discovery and CLI changes with the full scientific profile and a NumPy-free core using the new DepDigest 0.12.0 minimum. Retain the staged noarch route and all supported platform and Python combinations."
-decision_by = "The maintainer authorized preparation on 2026-12-27 (https://git.uibcdf.org/MolI/argdigest/issues/42). Publication awaits exact-candidate qualification and release approval."
+reason = "The CLI now detects unregistered named pipeline rules and signals failed checks through its exit status. Qualify these changes, the binding and configuration fixes and the DepDigest 0.12.0 minimum across the full scientific and NumPy-free profiles."
+decision_by = "The maintainer selected 0.18.0 on 2026-12-27 (https://git.uibcdf.org/MolI/argdigest/issues/42). Publication awaits exact-candidate qualification and release approval."
 artifact_subdirs = ["noarch"]
 test_platforms = ["linux-64", "osx-arm64", "win-64"]
 python_versions = ["3.11", "3.12", "3.13", "3.14"]

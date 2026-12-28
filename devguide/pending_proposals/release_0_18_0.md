@@ -1,5 +1,5 @@
 ---
-summary: Prepare and qualify the 0.17.2 maintenance release for every supported platform.
+summary: Prepare and qualify the 0.18.0 release for every supported platform.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/42
 status: active
 opened: 2026-12-27
@@ -12,15 +12,19 @@ blocked_by: []
 supersedes: []
 ---
 
-# ArgDigest 0.17.2
+# ArgDigest 0.18.0
 
 ## What
 
-Prepare build 0 from the [maintenance changes](../collective_evidence_pack.md)
-after 0.17.1. The [release notes](../0.17.2_release_notes_draft.md) cover
-the changes since the previous tag. The public release remains 0.17.1.
-The owner authorized preparation on 2026-12-27. Publication requires a
-separate decision on the qualified candidate.
+Prepare build 0 from the [reviewed changes](../collective_evidence_pack.md)
+since 0.17.1. The [release notes](../0.18.0_release_notes_draft.md) describe
+the named-rule audit, CLI exit codes, DepDigest minimum and upgrade steps.
+On 2026-12-27 the maintainer selected 0.18.0 for these client-visible changes.
+The public release remains 0.17.1. Publication requires a separate decision
+on the qualified candidate.
+
+The 0.17.2 wheel from [`a088543`](https://git.uibcdf.org/MolI/argdigest/commit/a08854335b965bf34572268aca62e950f3d72e19)
+was a local rehearsal. Repeat the checks with the 0.18.0 source and artifact.
 
 ## How
 
@@ -34,7 +38,7 @@ candidate's broader target and keep local validation separate from staging.
 Record immutable source, command, environment, exits, skipped tests and
 artifact hashes in [Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42).
 For a local rehearsal, export the exact tree, apply
-`devtools/conda-build/freeze_project_version.py 0.17.2` in the disposable
+`devtools/conda-build/freeze_project_version.py 0.18.0` in the disposable
 export, build a wheel and run the installed checks from a separate directory.
 Use the approved Ixtlilton turn and isolated prefixes. Keep the public
 provider profile distinct from editable siblings.
@@ -49,7 +53,7 @@ test runs the same assertions against the selected environment, checking
 that the ArgDigest import still resolves to the original file. Only a source
 run can prepend sibling checkouts. The focused test passed with local
 siblings and with the public full-profile provider files in a standalone
-export. Qualify the revised commit, superseding `1c94f78` before packaging.
+export. Revision `a088543` superseded `1c94f78` with this coverage.
 
 ## Why
 
