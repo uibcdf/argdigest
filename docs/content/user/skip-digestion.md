@@ -47,13 +47,13 @@ When bypass exists, test both paths:
 This two-path testing is important: it prevents bypass behavior from drifting
 silently as digestion logic evolves.
 
+## It bypasses both axes
+
+`skip_digestion=True` skips the function contract and the digesters. Whether you pass
+the flag by name or by position, Python still checks the original call against the
+function signature. An unexpected keyword raises `TypeError` before the body runs
+unless the function accepts extra keywords through `**kwargs`.
+
 ## Next
 
 Continue with [Pipeline Design Patterns](pipeline-design.md).
-
-## It bypasses both axes
-
-`skip_digestion=True` skips the function contract as well as the digesters. That is what
-makes it an escape hatch, and it does not make the call less safe than an undecorated
-function: with the contract skipped, an unexpected keyword reaches Python, which refuses
-it with its own `TypeError`.

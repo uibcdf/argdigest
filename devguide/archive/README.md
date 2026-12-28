@@ -5,7 +5,7 @@ their established locations so existing references remain valid.
 
 <!-- generated: devguide_index -->
 
-### Resolved (37)
+### Resolved (38)
 
 - [`adopt_molsyssuite_policy_v1.md`](../completed_proposals/adopt_molsyssuite_policy_v1.md) — [#4](https://github.com/uibcdf/argdigest/issues/4) — Adopt the shared MolSysSuite policy and Ruff gate. *(resolved, measured)*
 - [`adopt_shared_reporting_lifecycle.md`](../completed_proposals/adopt_shared_reporting_lifecycle.md) — [#6](https://github.com/uibcdf/argdigest/issues/6) — Adopt the shared issue-backed developer-guide lifecycle. *(resolved, inspected)*
@@ -26,6 +26,7 @@ their established locations so existing references remain valid.
 - [`normalization_loses_supplied_argument_identity.md`](../solved_bugs/normalization_loses_supplied_argument_identity.md) — [#38](https://github.com/uibcdf/argdigest/issues/38) — Preserve canonical supplied names through normalization and function contracts. *(resolved, reproduced)*
 - [`numpy_loaded_by_non_scientific_consumers.md`](../solved_bugs/numpy_loaded_by_non_scientific_consumers.md) — [#15](https://github.com/uibcdf/argdigest/issues/15) — NumPy is loaded by consumers that never use scientific pipelines. *(resolved, reproduced)*
 - [`optional_typecheck_emits_required_error.md`](../solved_bugs/optional_typecheck_emits_required_error.md) — [#46](https://github.com/uibcdf/argdigest/issues/46) — Classify missing optional Beartype without a required-library error. *(resolved, reproduced)*
+- [`positional_bypass_arguments.md`](../solved_bugs/positional_bypass_arguments.md) — [Forgejo #28](https://git.uibcdf.org/MolI/argdigest/issues/28) — Positional bypass loses unexpected keywords and can overwrite positional-only arguments. *(resolved, reproduced)*
 - [`pr_ci_can_be_skipped_and_direct_push_debt_is_unchecked.md`](../solved_bugs/pr_ci_can_be_skipped_and_direct_push_debt_is_unchecked.md) — [#21](https://github.com/uibcdf/argdigest/issues/21) — PR CI can be skipped and direct-push debt is unchecked *(resolved, inspected)*
 - [`pyunitwizard_adapter_imports_provider_before_use.md`](../solved_bugs/pyunitwizard_adapter_imports_provider_before_use.md) — [#22](https://github.com/uibcdf/argdigest/issues/22) — Defer the optional PyUnitWizard adapter import until pipeline execution. *(resolved, reproduced)*
 - [`receive_smonitor_nested_signal_fix.md`](../completed_proposals/receive_smonitor_nested_signal_fix.md) — [#49](https://github.com/uibcdf/argdigest/issues/49) — Receive the accepted SMonitor nested-signal observation correction. *(resolved, measured)*

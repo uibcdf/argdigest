@@ -526,9 +526,11 @@ def arg_digest(
                     supplied_out=supplied,
                     **kwargs,
                 )
-                supplied.update(extras)
                 if bound.get(plan.skip_param, False) is True:
-                    return _invoke(plan, fn_to_wrap, bound)
+                    # Binding sets unknown keywords aside. Forward the original
+                    # call so Python checks it just as it does for keyword bypass.
+                    return fn_to_wrap(*args, **kwargs)
+                supplied.update(extras)
 
                 caller = plan.contract_caller
                 if caller is None:

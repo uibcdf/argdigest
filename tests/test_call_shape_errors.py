@@ -18,9 +18,20 @@ from argdigest.core.errors import (
 )
 
 
-@pytest.mark.parametrize("bypass", [None, False, True])
+@pytest.mark.parametrize(
+    ("args", "kwargs", "expected_error"),
+    [
+        ((), {}, UnknownArgumentError),
+        ((), {"skip_digestion": False}, UnknownArgumentError),
+        ((False,), {}, UnknownArgumentError),
+        ((), {"skip_digestion": True}, TypeError),
+        ((True,), {}, TypeError),
+    ],
+)
 @pytest.mark.parametrize("mapping", [False, True])
-def test_closed_signature_unknown_keyword_is_typeerror_before_body(bypass, mapping):
+def test_closed_signature_unknown_keyword_is_typeerror_before_body(
+    args, kwargs, expected_error, mapping
+):
     seen = []
     decorator = arg_digest.map if mapping else arg_digest
 
@@ -30,17 +41,31 @@ def test_closed_signature_unknown_keyword_is_typeerror_before_body(bypass, mappi
     def read(file_name, skip_digestion=False):
         seen.append(file_name)
 
-    kwargs = {"typo": True}
-    if bypass is not None:
-        kwargs["skip_digestion"] = bypass
-    with pytest.raises(TypeError) as caught:
-        read("file.json", **kwargs)
+    with pytest.raises(TypeError, match="typo") as caught:
+        read("file.json", *args, typo=True, **kwargs)
     assert seen == []
-    if bypass is not True:
-        assert isinstance(caught.value, UnknownArgumentError)
+    assert type(caught.value) is expected_error
+    if expected_error is UnknownArgumentError:
         assert isinstance(caught.value, FunctionContractError)
         assert caught.value.code == "ARG-ERR-CONTRACT-001"
         assert caught.value.extra["argname"] == "typo"
+
+
+def test_positional_bypass_preserves_positional_only_names_in_kwargs():
+    @arg_digest(
+        skip_param="raw",
+        argument_digestion=False,
+        map={"path": {"kind": "std", "rules": ["strip"]}},
+    )
+    def read(path, raw, /, *parts, **options):
+        return path, parts, options
+
+    # Python allows the same name in a positional-only slot and in **options.
+    assert read(" demo ", True, 1, 2, path="metadata") == (
+        " demo ",
+        (1, 2),
+        {"path": "metadata"},
+    )
 
 
 @pytest.mark.parametrize("error_type", [UnknownArgumentError, MissingArgumentError])
