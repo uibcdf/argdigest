@@ -97,10 +97,9 @@ class Domain:
     ) -> tuple[str, ...] | None:
         """The admissible names for one call, or None when they cannot be decided.
 
-        `None` is not "nothing is admissible". It means the value this domain depends on
-        names no entry -- usually because that value is itself wrong -- and the argument
-        that carries it is about to be rejected by its own digester, which will say so far
-        better than a complaint about domains would.
+        In a delegating domain, a missing entry or an unhashable key defers the
+        keyword check. A consumer that rejects unsupported selector values must
+        validate them separately. An empty table entry allows no keywords.
         """
 
         if not self.is_delegating:
@@ -336,10 +335,8 @@ def check_contract(
         vocabulary: list[str] | None = None
         for keyword in extras:
             verdicts = [domain.admits(keyword, bound) for domain in admitted_domains]
-            # `None` means a delegating domain could not decide for this call, because the
-            # value it depends on names no entry. That value is about to be rejected by
-            # its own digester, which explains the real problem far better than a
-            # complaint about an unknown argument would.
+            # A delegating domain can defer so a selector digester, if configured,
+            # can explain the invalid value without a misleading keyword error.
             if any(verdict is not False for verdict in verdicts) and verdicts:
                 continue
             # The vocabulary can run to hundreds of names, and it is needed only to

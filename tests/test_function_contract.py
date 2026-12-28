@@ -349,8 +349,7 @@ def test_the_admissible_set_follows_the_value():
 
 
 def test_an_unknown_value_cannot_decide_rather_than_refusing():
-    # The value itself is wrong and its own digester will say so. Refusing here would
-    # report an unknown argument when the real problem is the engine name.
+    # A selector digester can report the engine name if the consumer requires it.
     domain = Domain(name="opts", depends_on="engine", by_value={"A": ("x",)})
 
     assert domain.admits("x", {"engine": "does-not-exist"}) is None
@@ -399,8 +398,10 @@ def test_a_delegating_domain_reaches_the_call():
     assert api.compute("s", engine="OpenMM", platform="CUDA") == ["platform"]
     with pytest.raises(UnknownArgumentError, match="platform"):
         api.compute("s", engine="MolSysMT", platform="CUDA")
+    with pytest.raises(UnknownArgumentError, match="platform"):
+        api.compute("s", platform="CUDA")  # The default engine is MolSysMT.
 
 
 def test_an_unresolvable_value_defers_instead_of_refusing_at_the_call():
-    # The engine name is wrong; the contract steps aside so its digester can say that.
+    # This consumer accepts unknown engines because it has no selector digester.
     assert api.compute("s", engine="does-not-exist", platform="CUDA") == ["platform"]

@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+On 2026-12-27, [Forgejo #28](solved_bugs/positional_bypass_arguments.md)
+restored Python's original call on positional bypass and
+[Forgejo #29](solved_bugs/delegating_domain_guidance.md) corrected the
+delegating-domain example. These are source changes. MolSysSuite owns
+distribution of the revised guide.
+
+## Maintenance checkpoint
+
 Reviewed on 2026-11-28. Forgejo owns internal development and issue tracking.
 The most recent verified public release in the repository is
 [0.17.1](completed_proposals/release_0_17_1.md), qualified for Python 3.11–3.14

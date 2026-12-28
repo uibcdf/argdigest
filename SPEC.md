@@ -270,11 +270,9 @@ again — for documentation, IDEs and agents.
 
 `Domain(depends_on=..., by_value=...)` declares the admissible set per value of another
 argument, keyed by one name or by a tuple of names. It stays data, so `describe_contract`
-renders the whole table. A value with no entry means "cannot decide", not "refuse": the
-argument carrying it is about to be rejected by its own digester.
-
-The key must be an argument, not a derivation. The table is consulted per call, so
-deciding the domain has to be cheap.
+renders the whole table. For an unhashable key or a key with no entry, `admits`
+returns `None` and the contract defers the keyword check. Rejecting an unsupported
+selector requires a separate value check, for example in its digester.
 
 ### Known limit
 
