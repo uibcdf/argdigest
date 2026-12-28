@@ -5,7 +5,7 @@ their established locations so existing references remain valid.
 
 <!-- generated: devguide_index -->
 
-### Resolved (46)
+### Resolved (47)
 
 - [`adopt_molsyssuite_policy_v1.md`](../completed_proposals/adopt_molsyssuite_policy_v1.md) — [#4](https://github.com/uibcdf/argdigest/issues/4) — Adopt the shared MolSysSuite policy and Ruff gate. *(resolved, measured)*
 - [`adopt_shared_reporting_lifecycle.md`](../completed_proposals/adopt_shared_reporting_lifecycle.md) — [#6](https://github.com/uibcdf/argdigest/issues/6) — Adopt the shared issue-backed developer-guide lifecycle. *(resolved, inspected)*
@@ -21,6 +21,7 @@ their established locations so existing references remain valid.
 - [`contract_refusal_hides_cause_and_allowed_arguments.md`](../solved_bugs/contract_refusal_hides_cause_and_allowed_arguments.md) — [#14](https://github.com/uibcdf/argdigest/issues/14) — A function-contract refusal hid a reserved-token error and the arguments accepted for the call. *(resolved, reproduced)*
 - [`declared_contract_owner.md`](../completed_proposals/declared_contract_owner.md) — [#37](https://github.com/uibcdf/argdigest/issues/37) — Allow an explicit contract lookup owner independently of runtime method display. *(resolved, reproduced)*
 - [`delegating_domain_guidance.md`](../solved_bugs/delegating_domain_guidance.md) — [Forgejo #29](https://git.uibcdf.org/MolI/argdigest/issues/29) — The integration guide contradicts its example of a domain selected by a call argument. *(resolved, inspected)*
+- [`depdigest_hint_floor.md`](../solved_bugs/depdigest_hint_floor.md) — [Forgejo #38](https://git.uibcdf.org/MolI/argdigest/issues/38) — Align the DepDigest minimum with the supported PyUnitWizard installation hint. *(resolved, reproduced)*
 - [`developer_guide_examples.md`](../solved_bugs/developer_guide_examples.md) — [Forgejo #37](https://git.uibcdf.org/MolI/argdigest/issues/37) — Make the developer guide examples apply their decorators and align diagnostic codes. *(resolved, reproduced)*
 - [`eager_digester_identity_lookup.md`](../solved_bugs/eager_digester_identity_lookup.md) — [#53](https://github.com/uibcdf/argdigest/issues/53) — Keep diagnostic label lookup off valid digester metadata paths. *(resolved, reproduced)*
 - [`expand_python_support_to_3_14.md`](../completed_proposals/expand_python_support_to_3_14.md) — [#13](https://github.com/uibcdf/argdigest/issues/13) — Release ArgDigest with independently verified Python 3.14 support. *(resolved, measured)*

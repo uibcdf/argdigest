@@ -33,8 +33,8 @@ archived release reports; development changes require their own next candidate.
 
 Development after 0.17.0 selects public SMonitor 0.22.1 in the full installed
 profile and adds the explicit nested-signal receiving guard under
-`uibcdf/argdigest#49`. The separate core profile and general runtime floor remain
-unchanged. This fixture change does not retroactively alter 0.17.0's original
+`uibcdf/argdigest#49`. The SMonitor core minimum remains 0.16.0.
+This fixture change does not retroactively alter 0.17.0's original
 matrix or qualify a future ArgDigest candidate before its twelve installed cells
 execute. SMonitor >=0.22.1 is the capability floor for retaining an eligible outer
 ERROR observation when ArgDigest's inner DEBUG is filtered or silenced.
@@ -44,8 +44,13 @@ ERROR observation when ArgDigest's inner DEBUG is filtered or silenced.
 | Component | Minimum Version | Role |
 |---|---:|---|
 | `smonitor` | `0.16.0` | diagnostics, signaling, catalog-backed messaging |
-| `depdigest` | `0.11.0` | optional dependency routing and hints |
+| `depdigest` | `0.12.0` | optional dependency routing and hints |
 | `pyunitwizard` | `0.22.0` | optional unit-aware pipelines (`argdigest[pyunitwizard]`; development after 0.17.0) |
+
+Development after 0.17.1 requires DepDigest 0.12.0 because `get_info` must
+omit the disabled pip route and honor the `uibcdf` Conda channel for
+PyUnitWizard. The installed core test uses the public 0.12.0 build `py_0`
+and verifies the rendered command. PyUnitWizard remains optional.
 
 The PyUnitWizard API minimum is corrected after 0.17.0: `context` is exported
 from 0.18.0, and the consumed `fast_track` canonical converters from 0.22.0.

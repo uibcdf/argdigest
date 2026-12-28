@@ -13,7 +13,7 @@ from pathlib import Path
 PACKAGE = "argdigest"
 PUBLIC_DEPENDENCIES = (
     ("smonitor", "0.16.0", "py_1"),
-    ("depdigest", "0.11.0", "py_2"),
+    ("depdigest", "0.12.0", "py_0"),
 )
 STAGING_CHANNEL = "https://conda.anaconda.org/uibcdf/label/staging/noarch"
 PUBLIC_CHANNEL = "https://conda.anaconda.org/uibcdf/noarch"

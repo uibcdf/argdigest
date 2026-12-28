@@ -21,6 +21,8 @@ class OwnershipMethods:
 
 def main() -> None:
     assert importlib.util.find_spec("numpy") is None, "Core solve installed NumPy"
+    from depdigest import get_info
+
     from argdigest import (
         DigestConfig,
         DigestError,
@@ -30,6 +32,11 @@ def main() -> None:
     )
     from argdigest.pipelines.coercers import to_bool
     from argdigest.pipelines.science import to_quantity_array
+
+    info = get_info("argdigest", format="dict")
+    route = next(d for d in info["dependencies"] if d["library"] == "pyunitwizard")
+    assert route["install"]["pypi"] is None
+    assert route["install"]["conda"] == "conda install -c uibcdf pyunitwizard"
 
     assert "numpy" not in sys.modules
     assert to_bool("yes") is True

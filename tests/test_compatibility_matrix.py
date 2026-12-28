@@ -256,6 +256,15 @@ def test_pyunitwizard_hint_declares_the_supported_optional_conda_route():
     assert hint["channel"] == "uibcdf"
 
 
+def test_depdigest_renders_the_supported_pyunitwizard_route():
+    from depdigest import get_info
+
+    info = get_info("argdigest", format="dict")
+    route = next(d for d in info["dependencies"] if d["library"] == "pyunitwizard")
+    assert route["install"]["pypi"] is None
+    assert route["install"]["conda"] == "conda install -c uibcdf pyunitwizard"
+
+
 def test_docs_compatibility_matrix_mentions_expected_versions():
     """The documented matrix states the floors the manifests declare.
 

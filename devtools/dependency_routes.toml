@@ -94,7 +94,7 @@ reason = "Pinned shared exact-file installed matrix uses archive runtime require
 
 [[workflows]]
 path = ".github/workflows/test_staged_core_conda_package.yaml"
-sha256 = "bd13d4b6a0e2b66bed8620ad4ddd580650f7c86a537d643fb82cfa5dc276b6ea"
+sha256 = "653aa3b8eefe87a0b1429f5443b51fddf66e4034c9c2b2842a86eca335d1584e"
 reason = "Normally resolved exact staged subject archive plus public lower-bound provider builds in clean twelve-cell environments; flexible staging priority is paired with exact coordinates and installed-byte/channel verification. This artifact route is independent of the ordinary strict runtime-environment profile."
 
 [[workflows]]

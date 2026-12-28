@@ -136,7 +136,7 @@ def test_staged_matrix_checks_twelve_clean_installs_and_no_pip_source_install():
     assert len(matrix["os"]) * len(matrix["python"]) == 12
     steps = core["jobs"]["core"]["steps"]
     args = steps[1]["with"]["create-args"]
-    assert "uibcdf::depdigest=0.11.0=py_2" in args
+    assert "uibcdf::depdigest=0.12.0=py_0" in args
     assert "uibcdf::smonitor=0.16.0=py_1" in args
     assert all("pip install" not in step.get("run", "") for step in steps)
     assert 'cd "$RUNNER_TEMP"' in steps[-1]["run"]
@@ -156,7 +156,7 @@ def test_staged_matrix_checks_twelve_clean_installs_and_no_pip_source_install():
         (
             "depdigest",
             "url",
-            f"{verifier.STAGING_CHANNEL}/depdigest-0.11.0-py_2.tar.bz2",
+            f"{verifier.STAGING_CHANNEL}/depdigest-0.12.0-py_0.tar.bz2",
         ),
     ],
 )
@@ -209,10 +209,10 @@ def _installed_fixture(
     }
     depdigest = {
         "name": "depdigest",
-        "version": "0.11.0",
-        "build": "py_2",
+        "version": "0.12.0",
+        "build": "py_0",
         "channel": verifier.PUBLIC_CHANNEL,
-        "url": "https://conda.anaconda.org/uibcdf/noarch/depdigest-0.11.0-py_2.tar.bz2",
+        "url": "https://conda.anaconda.org/uibcdf/noarch/depdigest-0.12.0-py_0.tar.bz2",
     }
     records = {"argdigest": package, "smonitor": dependency, "depdigest": depdigest}
     if record_name is not None:
@@ -223,7 +223,7 @@ def _installed_fixture(
     (meta / "smonitor-0.16.0-py_1.json").write_text(
         json.dumps(dependency), encoding="utf-8"
     )
-    (meta / "depdigest-0.11.0-py_2.json").write_text(
+    (meta / "depdigest-0.12.0-py_0.json").write_text(
         json.dumps(depdigest), encoding="utf-8"
     )
     monkeypatch.setattr(sys, "prefix", str(tmp_path))
