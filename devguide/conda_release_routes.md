@@ -1,5 +1,15 @@
 # Conda release routes
 
+## Planned 0.17.2
+
+[Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42) tracks the
+staged noarch build-0 candidate. Keep all 12 source, 12 full installed and
+12 minimal installed cells. The full profile retains SMonitor 0.22.1,
+DepDigest 0.15.1 and PyUnitWizard 0.27.0. The NumPy-free profile uses
+SMonitor 0.16.0 and DepDigest 0.12.0. The temporary manual publication
+route is restricted to `linux-64` and Python 3.14. This candidate awaits
+the full release route. Local wheel checks are preparation evidence only.
+
 ## Released 0.17.1
 
 Release ownership is `uibcdf/argdigest#51`; release-specific consumer coordination

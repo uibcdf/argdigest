@@ -2,6 +2,10 @@
 
 ## Current checkpoint
 
+The [0.17.2 release record](pending_proposals/release_0_17_2.md) tracks
+preparation and outstanding qualification. Public claims still refer to
+0.17.1. The candidate keeps the staged noarch route.
+
 On 2026-12-27, the [stabilization review](collective_evidence_pack.md)
 verified the maintenance changes through `aa54110` on Linux and Python
 3.14.10. Forgejo #31–39 cover configuration errors, call shape, aliases,

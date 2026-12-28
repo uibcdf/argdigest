@@ -105,15 +105,19 @@ def test_optional_typecheck_diagnostics_in_fresh_process(tmp_path, mode):
     assert _run_probe(tmp_path, mode)["mode"] == mode
 
 
-def test_missing_beartype_notice_is_shown_once_in_the_user_console(tmp_path):
+def test_missing_beartype_console_notice_respects_provider_capability(tmp_path):
+    # Two decorations and four successful calls produce exactly two structured
+    # events on every provider. Only the user console may combine the notices.
+    console = _run_probe(tmp_path, "console")["console"]
     validate = getattr(smonitor, "validate_project_config", None)
     invalid_notice = {"user_message": "Notice", "user_console_once": "yes"}
-    if validate is None or not any(
+    supports_once = validate is not None and any(
         "user_console_once" in error
         for error in validate({"CODES": {"TEST-W001": invalid_notice}})
-    ):
-        pytest.skip("SMonitor does not support one-time user console notices")
-
-    console = _run_probe(tmp_path, "console")["console"]
-    assert console.count("Type checks are disabled") == 1, console
-    assert console.count("Install 'beartype'") == 1, console
+    )
+    notices = console.count("Type checks are disabled")
+    if supports_once:
+        assert notices == 1, console
+    else:
+        assert 1 <= notices <= 2, console
+    assert console.count("Install 'beartype'") == notices, console

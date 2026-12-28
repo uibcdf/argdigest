@@ -1,5 +1,23 @@
 # Release notes
 
+## 0.17.2 (in preparation)
+
+- Preserve positional-only values and variadic arguments when extra keywords
+  have the same name. Caller keywords such as `sig` and `fn` remain available.
+- Apply aliases only when supplied. Respect changes to global defaults and
+  accept explicit configuration objects containing lists or dictionaries.
+- Surface broken imports in configuration modules. If you provide a module
+  explicitly with `config=`, it must be importable.
+- Reuse argument order and defaults for common validated calls. Passing
+  literal `True` to the bypass flag forwards the original call by position
+  or by name. Successful calls stay quiet.
+- Make `argdigest audit` report unknown named pipeline rules. Failed audits
+  and health checks now return a nonzero exit status.
+- Require DepDigest 0.12.0 or newer for correct optional PyUnitWizard
+  installation advice. SMonitor's `user_console_once` support limits the
+  missing-Beartype notice to one per user console. Earlier providers can
+  show it once for each decorated function.
+
 ## 0.17.1
 
 Published 2026-11-05 in the UIBCDF Conda channel. Exact-file qualification and

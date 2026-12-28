@@ -1,0 +1,64 @@
+---
+summary: Prepare and qualify the 0.17.2 maintenance release for every supported platform.
+issue: https://git.uibcdf.org/MolI/argdigest/issues/42
+status: active
+opened: 2026-12-27
+closed:
+verification: inspected
+area: [release, compatibility, performance]
+guard:
+normative:
+blocked_by: []
+supersedes: []
+---
+
+# ArgDigest 0.17.2
+
+## What
+
+Prepare build 0 from the [maintenance changes](../collective_evidence_pack.md)
+after 0.17.1. The [release notes](../0.17.2_release_notes_draft.md) cover
+the changes since the previous tag. The public release remains 0.17.1.
+The owner authorized preparation on 2026-12-27. Publication requires a
+separate decision on the qualified candidate.
+
+## How
+
+The [plan](../../devtools/conda-build/release_plan.toml) retains a single
+staged noarch artifact for Python 3.11–3.14 on Linux x86_64, macOS arm64
+and Windows x86_64. Check all 17 dependency routes before building.
+The [temporary operating policy](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md)
+only permits manual publication of a Linux/Python 3.14 build. Retain this
+candidate's broader target and keep local validation separate from staging.
+
+Record immutable source, command, environment, exits, skipped tests and
+artifact hashes in [Forgejo #42](https://git.uibcdf.org/MolI/argdigest/issues/42).
+For a local rehearsal, export the exact tree, apply
+`devtools/conda-build/freeze_project_version.py 0.17.2` in the disposable
+export, build a wheel and run the installed checks from a separate directory.
+Use the approved Ixtlilton turn and isolated prefixes. Keep the public
+provider profile distinct from editable siblings.
+
+## Why
+
+The reduced binding work must preserve actual arguments, diagnostics and
+client behavior. [Measured examples](../completed_proposals/validated_call_overhead.md)
+include two small MolSysMT queries. The DepDigest minimum changes from
+0.11.0 to 0.12.0. The [suite impact issue](https://git.uibcdf.org/MolI/MolSysSuite/issues/153)
+and [registry review](https://git.uibcdf.org/MolI/MolSysSuite/pulls/154)
+track adoption separately.
+
+## Acceptance criteria
+
+- Verify the exact source, policy, dependency routes, CLI, wheel and all
+  twelve source cells. Run the quiet-call guards with real provider versions.
+- Retain the original staged file, SHA-256, resource checks and producer
+  receipts. Exercise that file across twelve full and twelve NumPy-free
+  installed cells. Keep the 28 nested-signal tests in the full profile.
+- Confirm release approval before tagging. Recheck citation metadata and
+  record the actual release date when known. If a source change is needed,
+  repeat qualification on that revision.
+- Verify the original file on the public channel and in its solver index,
+  exercise a fresh installation, check the source archive separately and
+  send the release-specific MolSysSuite notice. Update public claims only
+  with verified results.
