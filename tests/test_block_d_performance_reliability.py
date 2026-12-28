@@ -5,6 +5,7 @@ import subprocess
 import sys
 import time
 import uuid
+import warnings
 from concurrent.futures import ThreadPoolExecutor
 
 from argdigest import arg_digest, argument_digest, register_pipeline
@@ -65,6 +66,27 @@ def test_decorator_overhead_with_disabled_digestion_stays_bounded(monkeypatch):
 
     per_call = digested_elapsed / loops
     assert per_call < 0.0004
+
+
+def test_quiet_fast_paths_avoid_binding(monkeypatch, capsys):
+    def fail_binding(*args, **kwargs):
+        raise AssertionError("unexpected argument binding")
+
+    @arg_digest(argument_digestion=False)
+    def plain(value):
+        return value
+
+    @arg_digest.map(argument_digestion=False, value={"kind": "std", "rules": ["strip"]})
+    def process(value, skip_digestion=False):
+        return value
+
+    assert process(" x ") == "x"
+    monkeypatch.setattr(decorator_mod, "bind_call", fail_binding)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert plain(1) == plain(value=1) == 1
+        assert process(" x ", True) == process(" x ", skip_digestion=True) == " x "
+    assert capsys.readouterr() == ("", "")
 
 
 def test_import_time_is_lightweight_and_does_not_load_optional_stacks():

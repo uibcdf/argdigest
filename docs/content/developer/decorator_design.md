@@ -45,6 +45,17 @@ If `@arg_digest()` is used with no explicit config or overrides, ArgDigest will 
 
 ## The stages of a call
 
+The wrapper resolves the position of the bypass flag once at decoration time.
+Passing literal `True` by position or by name forwards the original call.
+When a function has no configured work and all keyword names are admissible,
+Python can bind the arguments directly. Both paths retain the SMonitor signal.
+
+On calls that need validation, the caller's keyword mapping is separate from
+the binder's internal options. For `read(path, /, *parts, **options)`, a
+keyword named `path` or `parts` belongs to `options`. The positional values
+remain the targets of name-based digestion. The extra keywords still go
+through domain admission and reach the body with their original values.
+
 ```
 bind_arguments -> normalization -> standardizer -> function contract -> digestion
 ```

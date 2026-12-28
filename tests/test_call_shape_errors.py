@@ -68,6 +68,27 @@ def test_positional_bypass_preserves_positional_only_names_in_kwargs():
     )
 
 
+@pytest.mark.parametrize(
+    "keyword", ["fn", "sig", "var_keyword_name", "supplied_out", "extras_out"]
+)
+def test_binder_option_names_remain_user_keywords(keyword):
+    @arg_digest.map(argument_digestion=False, value={"kind": "std", "rules": ["strip"]})
+    def read(value, *, fn=None, sig=None, **options):
+        return value, fn, sig, options
+
+    payload = object()
+    assert read(" data ", **{keyword: payload}) == read.__wrapped__(
+        "data", **{keyword: payload}
+    )
+
+    @arg_digest()
+    def closed(value):
+        pytest.fail("unknown keywords must be checked before the call")
+
+    with pytest.raises(UnknownArgumentError, match=keyword):
+        closed(1, **{keyword: payload})
+
+
 @pytest.mark.parametrize("error_type", [UnknownArgumentError, MissingArgumentError])
 def test_typed_catalog_errors_keep_existing_catches_and_rebuild(error_type):
     error = error_type(detail="Invalid call shape")

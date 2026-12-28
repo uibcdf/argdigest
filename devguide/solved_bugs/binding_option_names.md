@@ -1,13 +1,13 @@
 ---
 summary: Separate caller keywords from the internal argument binding options.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/34
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: medium
 verification: reproduced
 area: [api, validation]
-guard:
+guard: tests/test_call_shape_errors.py::test_binder_option_names_remain_user_keywords
 normative:
 blocked_by: []
 supersedes: []
@@ -33,3 +33,11 @@ Internal helper names constrain consumer APIs and interfere with both ordinary c
 ## Acceptance criteria
 
 Keep internal options separate from caller data and preserve contract refusals. Avoid binding or allocating per-call metadata on explicit bypass.
+
+## Resolution
+
+The decorator passes the caller's tuple and dictionary separately from binder
+metadata. The regression checks all five formerly reserved keywords, their
+identity through a pipeline and the typed refusal on a closed signature.
+The quiet-path test in test_block_d_performance_reliability.py also ensures
+that plain and explicitly bypassed calls can avoid the binder altogether.

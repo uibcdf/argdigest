@@ -5,12 +5,13 @@ their established locations so existing references remain valid.
 
 <!-- generated: devguide_index -->
 
-### Resolved (41)
+### Resolved (43)
 
 - [`adopt_molsyssuite_policy_v1.md`](../completed_proposals/adopt_molsyssuite_policy_v1.md) — [#4](https://github.com/uibcdf/argdigest/issues/4) — Adopt the shared MolSysSuite policy and Ruff gate. *(resolved, measured)*
 - [`adopt_shared_reporting_lifecycle.md`](../completed_proposals/adopt_shared_reporting_lifecycle.md) — [#6](https://github.com/uibcdf/argdigest/issues/6) — Adopt the shared issue-backed developer-guide lifecycle. *(resolved, inspected)*
 - [`ambiguous_consumer_digester_diagnostic.md`](../solved_bugs/ambiguous_consumer_digester_diagnostic.md) — [#50](https://github.com/uibcdf/argdigest/issues/50) — Attribute ambiguous digester signatures to their consumer registration. *(resolved, reproduced)*
 - [`argument_digestion_retains_arguments_in_recursive_closure_cycles.md`](../solved_bugs/argument_digestion_retains_arguments_in_recursive_closure_cycles.md) — [#3](https://github.com/uibcdf/argdigest/issues/3) — Argument digestion retains arguments in recursive closure cycles. *(resolved, reproduced)*
+- [`binding_option_names.md`](../solved_bugs/binding_option_names.md) — [Forgejo #34](https://git.uibcdf.org/MolI/argdigest/issues/34) — Separate caller keywords from the internal argument binding options. *(resolved, reproduced)*
 - [`classmethod_receiver_is_digested.md`](../solved_bugs/classmethod_receiver_is_digested.md) — [#19](https://github.com/uibcdf/argdigest/issues/19) — A decorated classmethod treated its implicit cls receiver as an undigested argument. *(resolved, reproduced)*
 - [`complete_distribution_adoption.md`](../completed_proposals/complete_distribution_adoption.md) — [#28](https://github.com/uibcdf/argdigest/issues/28) — Complete the distribution contract review and preserve required provider floors in runtime environments. *(resolved, reproduced)*
 - [`conda_provider_v2_3_review.md`](../completed_proposals/conda_provider_v2_3_review.md) — [#45](https://github.com/uibcdf/argdigest/issues/45) — Adopt reviewed shared v2.3.0 publish and promotion callers. *(resolved, inspected)*
@@ -29,6 +30,7 @@ their established locations so existing references remain valid.
 - [`numpy_loaded_by_non_scientific_consumers.md`](../solved_bugs/numpy_loaded_by_non_scientific_consumers.md) — [#15](https://github.com/uibcdf/argdigest/issues/15) — NumPy is loaded by consumers that never use scientific pipelines. *(resolved, reproduced)*
 - [`omitted_alias_default.md`](../solved_bugs/omitted_alias_default.md) — [Forgejo #33](https://git.uibcdf.org/MolI/argdigest/issues/33) — Keep an omitted alias default from overwriting the canonical value. *(resolved, reproduced)*
 - [`optional_typecheck_emits_required_error.md`](../solved_bugs/optional_typecheck_emits_required_error.md) — [#46](https://github.com/uibcdf/argdigest/issues/46) — Classify missing optional Beartype without a required-library error. *(resolved, reproduced)*
+- [`overlapping_positional_keywords.md`](../solved_bugs/overlapping_positional_keywords.md) — [Forgejo #32](https://git.uibcdf.org/MolI/argdigest/issues/32) — Preserve positional-only and variadic arguments that share names with extra keywords. *(resolved, reproduced)*
 - [`positional_bypass_arguments.md`](../solved_bugs/positional_bypass_arguments.md) — [Forgejo #28](https://git.uibcdf.org/MolI/argdigest/issues/28) — Positional bypass loses unexpected keywords and can overwrite positional-only arguments. *(resolved, reproduced)*
 - [`pr_ci_can_be_skipped_and_direct_push_debt_is_unchecked.md`](../solved_bugs/pr_ci_can_be_skipped_and_direct_push_debt_is_unchecked.md) — [#21](https://github.com/uibcdf/argdigest/issues/21) — PR CI can be skipped and direct-push debt is unchecked *(resolved, inspected)*
 - [`pyunitwizard_adapter_imports_provider_before_use.md`](../solved_bugs/pyunitwizard_adapter_imports_provider_before_use.md) — [#22](https://github.com/uibcdf/argdigest/issues/22) — Defer the optional PyUnitWizard adapter import until pipeline execution. *(resolved, reproduced)*

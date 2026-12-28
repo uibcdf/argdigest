@@ -54,6 +54,60 @@ def test_literal_var_keyword_with_positional_only_and_variadic_arguments():
     )
 
 
+@pytest.mark.parametrize("use_pipeline", [True, False])
+def test_overlapping_keywords_preserve_values_and_order(use_pipeline):
+    targets = {"path": {"kind": "std", "rules": ["strip"]}} if use_pipeline else {}
+
+    @arg_digest(argument_digestion=False, map=targets)
+    def read(path="default", /, *parts, **options):
+        return path, parts, list(options.items())
+
+    keywords = {"first": 0, "parts": "AB", "second": 2, "path": object()}
+    path = "file" if use_pipeline else " file "
+    assert read(" file ", 1, 2, **keywords) == (path, (1, 2), list(keywords.items()))
+    assert read(**keywords) == ("default", (), list(keywords.items()))
+
+
+def test_overlapping_keyword_must_pass_domain_admission(monkeypatch):
+    declarations = types.ModuleType("overlapping_keyword_contracts")
+    declarations.TABLES = [AliasTable({"short": "tag"})]
+    declarations.CONTRACTS = [FunctionContract(caller_pattern="*", admits="metadata")]
+    declarations.DOMAINS = [Domain("metadata", members=("tag", "path"))]
+    monkeypatch.setitem(sys.modules, declarations.__name__, declarations)
+
+    @arg_digest(
+        argument_digestion=False,
+        normalization_source=declarations.__name__,
+        function_source=declarations.__name__,
+        domain_source=declarations.__name__,
+    )
+    def read(path, /, *parts, **options):
+        return path, parts, options
+
+    assert read("file", 1, short="x", path="extra") == (
+        "file",
+        (1,),
+        {"tag": "x", "path": "extra"},
+    )
+    with pytest.raises(UnknownArgumentError, match="parts"):
+        read("file", parts="AB")
+
+
+def test_literal_keyword_matching_positional_only_flag_cannot_skip_validation():
+    @arg_digest.map(argument_digestion=False, data={"kind": "std", "rules": ["strip"]})
+    def read(data, skip_digestion=False, /, **options):
+        return data, options
+
+    assert read(" data ", False, skip_digestion=True) == (
+        "data",
+        {"skip_digestion": True},
+    )
+    assert read(" data ", True, skip_digestion=False) == (
+        " data ",
+        {"skip_digestion": False},
+    )
+
+
 @pytest.mark.parametrize("admitted", [True, False])
 def test_literal_keyword_alias_is_admitted_or_refused_without_expansion(
     monkeypatch, admitted

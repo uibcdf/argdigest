@@ -1,13 +1,13 @@
 ---
 summary: Preserve positional-only and variadic arguments that share names with extra keywords.
 issue: https://git.uibcdf.org/MolI/argdigest/issues/32
-status: active
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: high
 verification: reproduced
 area: [api, validation]
-guard:
+guard: tests/test_literal_var_keyword.py::test_overlapping_keywords_preserve_values_and_order
 normative:
 blocked_by: []
 supersedes: []
@@ -33,3 +33,12 @@ Valid Python calls silently operate on different values. Additional keywords mus
 ## Acceptance criteria
 
 Preserve values and keyword order, check admission, and keep ordinary calls lightweight. Compare against Python and measure the common and bypass paths.
+
+## Resolution
+
+The wrapper separates literal overlapping keywords before binding and restores
+them after admission. The guard checks both direct and pipeline calls, including
+a defaulted positional slot and keyword order. The adjacent tests verify
+domain refusal, normalization and a positional-only bypass flag. Four
+overlap cases failed before the fix. A separate comparison of 5,620 calls
+with the original Python function also passed.

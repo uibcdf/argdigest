@@ -32,7 +32,7 @@ from .function_loader import load_domains, load_function_contracts, load_normali
 from .logger import get_logger
 from .normalization import NormalizationRegistry, apply_normalization
 from .registry import Registry
-from .utils import bind_arguments, build_call
+from .utils import bind_call, build_call
 
 _UNSET = object()
 logger = get_logger()
@@ -188,7 +188,11 @@ _CONTRACT_ERRORS = {
 
 
 def _invoke(
-    plan: "DigestionPlan", fn_to_wrap: Callable[..., Any], bound: dict[str, Any]
+    plan: "DigestionPlan",
+    fn_to_wrap: Callable[..., Any],
+    bound: dict[str, Any],
+    extras: dict[str, Any],
+    original_kwargs: dict[str, Any],
 ) -> Any:
     """Call the wrapped function with the arguments digestion produced.
 
@@ -201,6 +205,13 @@ def _invoke(
     if not plan.requires_call_shape or plan.signature is None:
         return fn_to_wrap(**bound)
     call_args, call_kwargs = build_call(plan.signature, bound)
+    if extras and plan.var_keyword_name:
+        # These literal keywords share names with positional slots. Restore
+        # their values and insertion order only on calls with such overlaps.
+        call_kwargs.update(extras)
+        ordered = {k: call_kwargs.pop(k) for k in original_kwargs if k in call_kwargs}
+        ordered.update(call_kwargs)
+        call_kwargs = ordered
     return fn_to_wrap(*call_args, **call_kwargs)
 
 
@@ -244,7 +255,7 @@ def _enforce_function_contract(
         return
 
     defaulted = signature_parameters - supplied
-    present = (set(bound) | set(extras)) - defaulted
+    present = (set(bound) - defaulted) | set(extras)
 
     violations = check_contract(
         contract,
@@ -431,10 +442,10 @@ def arg_digest(
         # `*args` has no keyword form and a positional-only parameter refuses one, so
         # calling back with `**bound` would lose them. Only those two signatures pay for
         # the reconstruction.
-        requires_call_shape = any(
-            p.kind
-            in (inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.POSITIONAL_ONLY)
+        positional_names = frozenset(
+            p.name
             for p in signature.parameters.values()
+            if p.kind in (p.POSITIONAL_ONLY, p.VAR_POSITIONAL)
         )
 
         # Method receivers are supplied by Python's descriptor, not the caller.
@@ -476,20 +487,52 @@ def arg_digest(
             signature_parameter_names=frozenset(
                 name for name in signature.parameters if name != var_keyword_name
             ),
-            requires_call_shape=requires_call_shape,
+            requires_call_shape=bool(positional_names),
             capture_policy=policy,
             argument_digestion=eff_argument_digestion,
             contract_owner=cfg.contract_owner,
             contract_caller=resolve_contract_owner(fn, cfg.contract_owner),
         )
 
+        # Resolve the named and positional bypass routes once. A keyword with
+        # the same name as a positional-only flag belongs to **options.
+        skip_parameter = signature.parameters.get(eff_skip_param)
+        skip_index = None
+        if skip_parameter is not None and skip_parameter.kind in (
+            inspect.Parameter.POSITIONAL_ONLY,
+            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+        ):
+            skip_index = tuple(signature.parameters).index(eff_skip_param)
+        keyword_skip = eff_skip_param not in positional_names
+
+        # For a plain signature with no transformations or extra policy, Python
+        # can perform binding itself. Keep custom refusals for unknown keywords.
+        plain_signature = not (
+            enable_argument_digestion
+            or pipeline_targets
+            or plan.standardizer
+            or normalization
+            or eff_function_source
+            or effective_puw_context
+            or plan.profiling
+        )
         signal_options = {"capture_policy": policy} if policy is not None else {}
 
         @wraps(fn)
         @signal(tags=["digestion"], exception_level="DEBUG", **signal_options)
         def wrapper(*args: Any, **kwargs: Any):
             # Only the literal boolean True may bypass the flag's own digester.
-            if kwargs.get(plan.skip_param, False) is True:
+            if (keyword_skip and kwargs.get(plan.skip_param) is True) or (
+                skip_index is not None
+                and len(args) > skip_index
+                and args[skip_index] is True
+            ):
+                return fn_to_wrap(*args, **kwargs)
+            if plain_signature and (
+                not kwargs
+                or var_keyword_name
+                or plan.signature_parameter_names.issuperset(kwargs)
+            ):
                 return fn_to_wrap(*args, **kwargs)
 
             logger.debug(f"Digesting arguments for {fn.__name__}")
@@ -501,20 +544,28 @@ def arg_digest(
                 # Which names the caller actually wrote, as opposed to the ones
                 # `bind_arguments` fills in from the signature's defaults.
                 supplied: set[str] = set()
-                bound = bind_arguments(
-                    fn,
-                    *args,
-                    sig=plan.signature,
-                    var_keyword_name=plan.var_keyword_name,
-                    extras_out=extras,
-                    supplied_out=supplied,
-                    **kwargs,
+                # A flat name-to-value map cannot hold both a positional value
+                # and a literal keyword with the same name. Keep the latter for
+                # domain admission and invocation, outside value digestion.
+                keywords = kwargs
+                if (
+                    var_keyword_name
+                    and positional_names
+                    and not positional_names.isdisjoint(kwargs)
+                ):
+                    keywords = kwargs.copy()
+                    for name in kwargs:
+                        if name in positional_names:
+                            extras[name] = keywords.pop(name)
+                bound = bind_call(
+                    signature, args, keywords, var_keyword_name, extras, supplied
                 )
                 if bound.get(plan.skip_param, False) is True:
-                    # Binding sets unknown keywords aside. Forward the original
-                    # call so Python checks it just as it does for keyword bypass.
+                    # The flag can also default to True in a consumer signature.
                     return fn_to_wrap(*args, **kwargs)
-                supplied.update(extras)
+                closed_extras = not var_keyword_name and bool(extras)
+                if closed_extras:
+                    supplied.update(extras)
 
                 caller = plan.contract_caller
                 if caller is None:
@@ -525,7 +576,9 @@ def arg_digest(
                 if plan.normalization:
                     # Binding holds unknown names aside for closed signatures.
                     # Declared aliases must translate them before admission too.
-                    normalization_input = {**bound, **extras} if extras else bound
+                    normalization_input = (
+                        {**bound, **extras} if closed_extras else bound
+                    )
                     normalized_supplied: set[str] = set()
                     bound = apply_normalization(
                         plan.normalization,
@@ -535,7 +588,7 @@ def arg_digest(
                         supplied_out=normalized_supplied,
                     )
                     supplied = normalized_supplied
-                    if extras:
+                    if closed_extras:
                         extras = {
                             name: value
                             for name, value in bound.items()
@@ -682,7 +735,7 @@ def arg_digest(
                         )
                         raise
 
-                return _invoke(plan, fn_to_wrap, bound)
+                return _invoke(plan, fn_to_wrap, bound, extras, kwargs)
 
             if effective_puw_context:
                 from ..contrib.pyunitwizard_support import context as puw_ctx_manager

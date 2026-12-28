@@ -6,6 +6,7 @@ from typing import Any, Callable
 
 def bind_arguments(
     fn: Callable[..., Any],
+    /,
     *args: Any,
     sig: inspect.Signature | None = None,
     var_keyword_name: str | None = None,
@@ -39,13 +40,26 @@ def bind_arguments(
             (p.name for p in sig.parameters.values() if p.kind == p.VAR_KEYWORD), None
         )
 
-    if not var_keyword_name:
-        valid_params = set(sig.parameters.keys())
-        if extras_out is not None:
-            extras_out.update(
-                {k: v for k, v in kwargs.items() if k not in valid_params}
-            )
-        kwargs = {k: v for k, v in kwargs.items() if k in valid_params}
+    return bind_call(sig, args, kwargs, var_keyword_name, extras_out, supplied_out)
+
+
+def bind_call(
+    sig: inspect.Signature,
+    args: tuple[Any, ...],
+    kwargs: dict[str, Any],
+    var_keyword_name: str | None,
+    extras_out: dict[str, Any] | None,
+    supplied_out: set[str] | None,
+) -> dict[str, Any]:
+    """Keep caller keywords in their own mapping, separate from binding options."""
+    if not var_keyword_name and kwargs:
+        parameters = sig.parameters
+        if not kwargs.keys() <= parameters.keys():
+            if extras_out is not None:
+                extras_out.update(
+                    (k, v) for k, v in kwargs.items() if k not in parameters
+                )
+            kwargs = {k: v for k, v in kwargs.items() if k in parameters}
 
     bound = sig.bind_partial(*args, **kwargs)
     # Recorded before defaults are applied: afterwards the two are indistinguishable.
@@ -53,7 +67,7 @@ def bind_arguments(
         supplied_out.update(bound.arguments)
     bound.apply_defaults()
 
-    arguments = dict(bound.arguments)
+    arguments = bound.arguments
 
     # Flatten var_keyword arguments if present
     if var_keyword_name and var_keyword_name in arguments:
